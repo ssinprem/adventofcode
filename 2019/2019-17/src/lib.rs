@@ -228,7 +228,7 @@ pub mod part2 {
 
         let mut path = "".to_string();
         loop {
-            let next_pos = match drone.2.clone() {
+            let next_pos = match drone.2 {
                 Dir::N => (drone.0 as isize, drone.1  as isize- 1),
                 Dir::E => (drone.0 as isize + 1, drone.1 as isize),
                 Dir::W => (drone.0 as isize - 1, drone.1 as isize),
@@ -242,7 +242,7 @@ pub mod part2 {
                 path += "S";
                 drone = (next_pos.0 as usize, next_pos.1 as usize, drone.2);
             } else if let Some(turn) = ["L","R"].iter().find(|t| {
-                let candidate = match (**t, drone.2.clone()) {
+                let candidate = match (**t, drone.2) {
                     ("L", Dir::N) => (drone.0 as isize -1, drone.1 as isize , Dir::W),
                     ("L", Dir::E) => (drone.0 as isize , drone.1 as isize -1, Dir::N),
                     ("L", Dir::W) => (drone.0 as isize , drone.1 as isize +1, Dir::S),
