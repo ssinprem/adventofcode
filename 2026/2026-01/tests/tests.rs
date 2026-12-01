@@ -24,5 +24,5 @@ test_case_n!(example,
 43
 76",
     part1: (part1::solve, 186276),
-    part2: (part2::solve, 0)
+    part2: (part2::solve, 193050)
 );
