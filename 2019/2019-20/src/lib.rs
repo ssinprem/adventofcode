@@ -220,13 +220,79 @@ pub mod part1 {
                 }
             }
         }
-
-        *best.get(end_node).unwrap()
+        0
     }
 }
 
 pub mod part2 {
-    pub fn solve(_file: String) -> u64 {
+    use std::{
+        cmp::Reverse,
+        collections::{BinaryHeap, HashMap},
+    };
+
+    use petgraph::algo::dijkstra;
+
+    use crate::{Cell, get_graph, parse};
+
+    pub fn solve(file: String) -> usize {
+        let map = parse(file);
+        let rows = map.rows();
+        let cols = map.cols();
+        let (graph, nodes) = get_graph(&map);
+
+        let ((_,_),start_node) =  nodes.iter().find(|(_,node)| {
+            matches!(graph.node_weight(**node), Some((_,_,Cell::Gate(name))) if name == "AA" )
+        }).unwrap();
+        let ((_,_),end_node) =  nodes.iter().find(|(_,node)| {
+            matches!(graph.node_weight(**node), Some((_,_,Cell::Gate(name))) if name == "ZZ" )
+        }).unwrap();
+
+        let mut best = HashMap::new();
+        let mut heap = BinaryHeap::new();
+        best.insert((*start_node, 0), 0_usize);
+        heap.push((Reverse(0_usize), 0, *start_node));
+
+        while let Some((Reverse(cost), floor, node)) = heap.pop() {
+            if let Some(best_cost) = best.get(&(node, floor))
+                && *best_cost < cost
+            {
+                continue;
+            }
+            best.insert((node, floor), cost);
+
+            if &node == end_node && floor == 0 {
+                return cost;
+            }
+
+            let max_level = graph.node_weights().count() / 2;
+            let nexts = dijkstra(&graph, node, None, |e| *e.weight());
+            for (next, add_cost) in nexts {
+                if add_cost == 0 {
+                    continue;
+                }
+                let (src_x, src_y, gate) = graph.node_weight(next).unwrap();
+                if let Cell::Gate(name) = gate {
+                    // find the same label of gate
+                    if let Some(((_,_),warp_node)) = nodes.iter()
+                    .find(|(_,node)| **node != next
+                        && matches!(graph.node_weight(**node), Some((_,_, Cell::Gate(n))) if n == name
+                    )) {
+                        // outer edge go to lower floor
+                        if *src_x == 2 || *src_y == 2 || *src_x == cols - 3 || *src_y == rows - 3 {
+                            if floor > 0 {
+                                heap.push((Reverse(cost + add_cost + 1), floor-1, *warp_node));
+                            }
+                        } else {
+                            if floor < max_level {
+                                heap.push((Reverse(cost + add_cost + 1), floor+1, *warp_node));
+                            }
+                        }
+                    } else {
+                        heap.push((Reverse(cost + add_cost), floor, next));
+                    }
+                }
+            }
+        }
         0
     }
 }
