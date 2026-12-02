@@ -81,7 +81,8 @@ pub fn process(
         } else if inst % 100 == 3 {
             // Input
             if i >= size {
-                unreachable!();
+                // unreachable!();
+                return Some(output);
             }
 
             memory.insert(write_addr, input[i]);
