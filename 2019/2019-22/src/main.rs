@@ -8,6 +8,9 @@ fn main() -> Result<(), Box<dyn Error>> {
         "part1 = {:?}",
         part1::solve(file.clone(), 10007, Some(2019))
     );
-    println!("part2 = {}", part2::solve(file.clone()));
+    println!(
+        "part2 = {:?}",
+        part2::solve(file.clone(), 119315717514047, 101741582076661, 2020)
+    );
     Ok(())
 }

@@ -77,7 +77,62 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    pub fn solve(_file: String) -> u64 {
-        0
+    use crate::{Order, parse};
+
+    pub fn solve(
+        file: String,
+        card_nums: u128,
+        times: u128,
+        card_at: u128,
+    ) -> u128 {
+        let orders = parse(file);
+        
+        let pow = |mut x: u128, mut e: u128| -> u128 {
+            let mut result = 1;
+            while e > 0 {
+                if e & 1 == 1 { result = result * x % card_nums; }
+                x = x * x % card_nums;
+                e >>= 1;
+            }
+            result
+        };
+
+        let shuffle = |mut pos: u128| -> u128 {
+            for order in &orders {
+                pos = match order {
+                    &Order::DealNewStack => card_nums - 1 - pos,
+                    &Order::DealWithInc(k) => pos * (k as u128) % card_nums,
+                    &Order::Cut(k) => {
+                        let k = if k > 0 {
+                            k as u128
+                        } else {
+                            (card_nums as isize + k) as u128
+                        };
+                        (pos + card_nums - k as u128) % card_nums
+                    }
+                }
+            }
+            pos
+        };
+
+        let b = shuffle(0);
+        let a = (shuffle(1) + card_nums - b) % card_nums;
+
+        let (mut total_a, mut total_b) = (1, 0);
+        let (mut step_a, mut step_b) = (a, b);
+        let mut m = times;
+        while m > 0 {
+            if m & 1 == 1 {
+                total_b = (step_a * total_b + step_b) % card_nums;
+                total_a = step_a * total_a % card_nums;
+            }
+            step_b = (step_a * step_b + step_b) % card_nums;
+            step_a = step_a * step_a % card_nums;
+            m >>= 1;
+        }
+        
+        let a_inverse = pow(total_a, card_nums - 2);
+        (card_at + card_nums - total_b) % card_nums * a_inverse % card_nums
+
     }
 }

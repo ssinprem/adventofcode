@@ -1,3 +1,5 @@
+use std::fs::read_to_string;
+
 use aoc_2019_22::*;
 use utility::test_case_n;
 
@@ -46,3 +48,10 @@ deal with increment 3
 cut -1",
     part1: (part1::solve, vec![9,2,5,8,1,4,7,0,3,6], 10, None)
 );
+
+#[test]
+fn test_part2_on_part1_answer()
+{
+    let file = read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/input.txt")).unwrap();
+    assert_eq!(part2::solve(file, 10007, 1, 2558), 2019)
+}
