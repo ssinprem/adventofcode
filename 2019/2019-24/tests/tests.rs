@@ -8,5 +8,5 @@ test_case_n!(example,
 ..#..
 #....",
     part1: (part1::solve, 2129920),
-    part2: (part2::solve, 99)
+    part2: (part2::solve, 99, 10)
 );
