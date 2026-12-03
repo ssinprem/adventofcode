@@ -178,7 +178,69 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    pub fn solve(_file: String) -> u64 {
-        0
+    use std::collections::HashMap;
+
+    use crate::process;
+
+    pub fn solve(file: String) -> i128 {
+        let original_memory = aoc_2019_09::parse(file);
+
+        let mut pcs = Vec::new();
+        let mut bases = Vec::new();
+        let mut mems = Vec::new();
+        let mut packages = HashMap::new();
+        for i in 0..50 {
+            pcs.push(0);
+            bases.push(0);
+            mems.push(original_memory.clone());
+            // init instants for 50 machine send first input as id
+            packages.insert(i, vec![i as i128]);
+        }
+
+        let mut last_y  = None;
+        let mut nat_packet: Option<(i128, i128)> = None;
+        let mut loop_id = 0;
+        loop {
+            let (id, input) = if let Some((id,pack)) = packages.iter_mut().find(|(_id,packets)| ! packets.is_empty())
+            {
+                loop_id = 0;
+                let pack = if pack.len() > 2 {
+                    vec![pack.remove(0), pack.remove(0)]
+                } else {
+                    vec![pack.remove(0)]
+                };
+                if *id == 0 && pack.len() > 2 {
+                    last_y = Some(pack[1]);
+                }
+                (*id, pack)
+            } else if loop_id == 50 && let Some(pack) = nat_packet {
+                if Some(pack.1) == last_y {
+                    return pack.1;
+                }                
+                last_y = Some(pack.1);
+
+                (0, vec![pack.0, pack.1])
+            } else {
+                loop_id += 1;
+                (loop_id - 1, vec![-1])
+            };
+
+            let output = process(&mut mems[id], &mut pcs[id], &mut bases[id], &input);
+            if let Some(packets) = output
+                && ! packets.is_empty()
+            {
+                for pack in packets.chunks(3) {
+                    if pack[0] == 255 {
+                        nat_packet = Some((pack[1],pack[2]));
+                        continue;
+                    }
+
+                    packages
+                        .get_mut(&(pack[0] as usize))
+                        .unwrap()
+                        .extend_from_slice(&pack[1..]);
+                }
+            }
+        }
     }
 }
