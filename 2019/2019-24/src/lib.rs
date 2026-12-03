@@ -261,7 +261,10 @@ pub mod part2 {
 
     pub fn solve(file: String, round: usize) -> usize {
         let mut floors = VecDeque::new();
-        floors.push_back(parse(file));
+        let mut floor = parse(file);
+        let center = floor.get_mut(2, 2).unwrap();
+        *center = false;
+        floors.push_back(floor);
         for _i in 0..round {
             floors = process(&floors);
         }
