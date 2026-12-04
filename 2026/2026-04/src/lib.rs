@@ -46,7 +46,14 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    pub fn solve(_file: String) -> u64 {
-        0
+    use crate::get_barcode_len;
+
+    pub fn solve(file: String) -> usize {
+        let long_str = file
+            .split_whitespace()
+            .map(|s| s.to_string())
+            .collect::<Vec<String>>()
+            .concat();
+        get_barcode_len(&long_str)
     }
 }
