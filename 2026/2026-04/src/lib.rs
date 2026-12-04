@@ -9,7 +9,11 @@ pub fn get_barcode_len(code: &str) -> usize {
 
         // initial sample with size of '?'
         let mut sample = "?".repeat(i);
-        for s in set {
+        for s in &set {
+            let mut s = s.to_string();
+            while s.len() < i {
+                s += "?"
+            }
             sample = sample
                 .chars()
                 .zip(s.chars())
@@ -30,6 +34,7 @@ pub fn get_barcode_len(code: &str) -> usize {
         }
         // without conflict return current size
         if !sample.contains("#") {
+            // println!("{sample}  => {set:?}");
             return i;
         }
     }
