@@ -1,9 +1,9 @@
 use itertools::Itertools;
 
 pub fn parse(file: String) -> Vec<u64> {
-    file.lines().filter_map(|line| {
-        line.parse::<u64>().ok()
-    }).collect()
+    file.lines()
+        .filter_map(|line| line.parse::<u64>().ok())
+        .collect()
 }
 
 fn find_best_qe(packages: &[u64], num_groups: u64) -> u64 {
@@ -16,7 +16,8 @@ fn find_best_qe(packages: &[u64], num_groups: u64) -> u64 {
             .combinations(k)
             .filter(|c| c.iter().copied().sum::<u64>() == target_weight)
             .map(|c| c.iter().copied().product::<u64>())
-            .min() {
+            .min()
+        {
             return qe;
         }
     }

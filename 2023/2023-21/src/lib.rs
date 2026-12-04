@@ -11,15 +11,13 @@ pub fn parse(file: String) -> (Grid<bool>, (isize, isize)) {
             if line.contains("S") {
                 start = (
                     row as isize,
-                    line.chars().position(|c| c == 'S').unwrap() as isize
+                    line.chars().position(|c| c == 'S').unwrap() as isize,
                 )
             }
             map.push_row(line.chars().map(|c| c != '#').collect());
         });
     (map, start)
 }
-
-
 
 pub fn _display(map: &Grid<bool>, list: &[(isize, isize)]) -> String {
     let mut string = "".to_string();
@@ -93,29 +91,31 @@ pub mod part2 {
         let cols = map.cols() as isize;
         list.par_iter()
             .flat_map(|node| {
-                [(-1, 0), (0, -1), (1, 0), (0, 1)].par_iter().filter_map(move |d| {
-                    let new_node = (node.0 + d.0, node.1 + d.1);
-                    // Wrap around the grid for infinite map
-                    let mut map_r = new_node.0;
-                    let mut map_c = new_node.1;
-                    while map_r < 0 {
-                        map_r += rows;
-                    }
-                    while map_r >= rows {
-                        map_r -= rows;
-                    }
-                    while map_c < 0 {
-                        map_c += cols;
-                    }
-                    while map_c >= cols {
-                        map_c -= cols;
-                    }
-                    if *map.get(map_r as usize, map_c as usize).unwrap() {
-                        Some(new_node)
-                    } else {
-                        None
-                    }
-                })
+                [(-1, 0), (0, -1), (1, 0), (0, 1)]
+                    .par_iter()
+                    .filter_map(move |d| {
+                        let new_node = (node.0 + d.0, node.1 + d.1);
+                        // Wrap around the grid for infinite map
+                        let mut map_r = new_node.0;
+                        let mut map_c = new_node.1;
+                        while map_r < 0 {
+                            map_r += rows;
+                        }
+                        while map_r >= rows {
+                            map_r -= rows;
+                        }
+                        while map_c < 0 {
+                            map_c += cols;
+                        }
+                        while map_c >= cols {
+                            map_c -= cols;
+                        }
+                        if *map.get(map_r as usize, map_c as usize).unwrap() {
+                            Some(new_node)
+                        } else {
+                            None
+                        }
+                    })
             })
             .collect::<HashSet<_>>()
     }

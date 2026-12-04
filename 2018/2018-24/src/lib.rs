@@ -211,12 +211,15 @@ pub mod part2 {
         let origin_groups = parse(file);
         for i in 1.. {
             let mut groups = origin_groups.clone();
-            groups = groups.into_iter().map(|mut g| {
-                if g.team == Team::Immune {
-                    g.atk += i;
-                }
-                g
-            }).collect::<Vec<_>>();
+            groups = groups
+                .into_iter()
+                .map(|mut g| {
+                    if g.team == Team::Immune {
+                        g.atk += i;
+                    }
+                    g
+                })
+                .collect::<Vec<_>>();
             loop {
                 let units = groups.iter().map(|g| g.units).sum::<usize>();
                 battle(&mut groups);
@@ -225,11 +228,9 @@ pub mod part2 {
                 if units == groups.iter().map(|g| g.units).sum() {
                     break;
                 }
-                if groups.iter().all(|g| g.team == Team::Infection)
-                {
+                if groups.iter().all(|g| g.team == Team::Infection) {
                     break;
-                } else if groups.iter().all(|g| g.team == Team::Immune)
-                {
+                } else if groups.iter().all(|g| g.team == Team::Immune) {
                     return groups.iter().map(|g| g.units).sum();
                 }
             }

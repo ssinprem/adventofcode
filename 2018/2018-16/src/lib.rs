@@ -80,7 +80,11 @@ pub fn operate(reg: &[u64], opcode: &Opcode, oprand: &[u64]) -> Vec<u64> {
             output[opr_c as usize] = if reg[opr_a as usize] > opr_b { 1 } else { 0 };
         }
         Opcode::Gtrr => {
-            output[opr_c as usize] = if reg[opr_a as usize] > reg[opr_b as usize] { 1 } else { 0 };
+            output[opr_c as usize] = if reg[opr_a as usize] > reg[opr_b as usize] {
+                1
+            } else {
+                0
+            };
         }
         Opcode::Eqir => {
             output[opr_c as usize] = if opr_a == reg[opr_b as usize] { 1 } else { 0 };
@@ -89,7 +93,11 @@ pub fn operate(reg: &[u64], opcode: &Opcode, oprand: &[u64]) -> Vec<u64> {
             output[opr_c as usize] = if reg[opr_a as usize] == opr_b { 1 } else { 0 };
         }
         Opcode::Eqrr => {
-            output[opr_c as usize] = if reg[opr_a as usize] == reg[opr_b as usize] { 1 } else { 0 };
+            output[opr_c as usize] = if reg[opr_a as usize] == reg[opr_b as usize] {
+                1
+            } else {
+                0
+            };
         }
     }
     output.to_vec()

@@ -7,7 +7,7 @@ pub fn parse(file: String) -> HashMap<usize, i128> {
         .collect()
 }
 
-pub fn process(memory: &HashMap<usize,i128>, input: i128) -> (HashMap<usize,i128>, String) {
+pub fn process(memory: &HashMap<usize, i128>, input: i128) -> (HashMap<usize, i128>, String) {
     let mut memory = memory.clone();
     let mut output = Vec::new();
     let mut relative_base = 0_isize;
@@ -18,48 +18,52 @@ pub fn process(memory: &HashMap<usize,i128>, input: i128) -> (HashMap<usize,i128
         let p2_mode = (inst / 1000) % 10;
         let p3_mode = (inst / 10000) % 10;
 
-        let a_value = if ![1,2,4,5,6,7,8,9].contains(&(inst % 100)) {
+        let a_value = if ![1, 2, 4, 5, 6, 7, 8, 9].contains(&(inst % 100)) {
             0
         } else if p1_mode == 0 {
-            let addr = *memory.get(&(pc+1)).unwrap() as usize;
+            let addr = *memory.get(&(pc + 1)).unwrap() as usize;
             *memory.get(&addr).unwrap_or(&0)
         } else if p1_mode == 1 {
-            *memory.get(&(pc+1)).unwrap_or(&0)
+            *memory.get(&(pc + 1)).unwrap_or(&0)
         } else if p1_mode == 2 {
-            let offset = *memory.get(&(pc+1)).unwrap() as isize;
-            *memory.get(&((relative_base + offset) as usize)).unwrap_or(&0)
+            let offset = *memory.get(&(pc + 1)).unwrap() as isize;
+            *memory
+                .get(&((relative_base + offset) as usize))
+                .unwrap_or(&0)
         } else {
             unreachable!()
         };
-        let b_value = if ![1,2,5,6,7,8].contains(&(inst % 100)) {
+        let b_value = if ![1, 2, 5, 6, 7, 8].contains(&(inst % 100)) {
             0
         } else if p2_mode == 0 {
-            let addr = *memory.get(&(pc+2)).unwrap() as usize;
+            let addr = *memory.get(&(pc + 2)).unwrap() as usize;
             *memory.get(&addr).unwrap_or(&0)
         } else if p2_mode == 1 {
-            *memory.get(&(pc+2)).unwrap_or(&0)
+            *memory.get(&(pc + 2)).unwrap_or(&0)
         } else if p2_mode == 2 {
-            let offset = *memory.get(&(pc+2)).unwrap() as isize;
-            *memory.get(&((relative_base + offset) as usize)).unwrap_or(&0)
+            let offset = *memory.get(&(pc + 2)).unwrap() as isize;
+            *memory
+                .get(&((relative_base + offset) as usize))
+                .unwrap_or(&0)
         } else {
             unreachable!()
         };
 
-        let write_addr = if ![1,2,3,7,8].contains(&(inst % 100)) {
+        let write_addr = if ![1, 2, 3, 7, 8].contains(&(inst % 100)) {
             0
         } else if inst % 100 == 3 {
             if p1_mode == 0 {
-                *memory.get(&(pc+1)).unwrap() as usize
+                *memory.get(&(pc + 1)).unwrap() as usize
             } else if p1_mode == 2 {
-                (relative_base + (*memory.get(&(pc+1)).unwrap()) as isize) as usize
+                (relative_base + (*memory.get(&(pc + 1)).unwrap()) as isize) as usize
             } else {
                 unreachable!()
             }
         } else {
             if p3_mode == 0 {
-                *memory.get(&(pc+3)).unwrap() as usize
+                *memory.get(&(pc + 3)).unwrap() as usize
             } else if p3_mode == 2 {
-                (relative_base + (*memory.get(&(pc+3)).unwrap()) as isize) as usize
+                (relative_base + (*memory.get(&(pc + 3)).unwrap()) as isize) as usize
             } else {
                 unreachable!()
             }

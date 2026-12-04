@@ -43,7 +43,7 @@ pub mod part1 {
 
 pub mod part2 {
     use rand::seq::SliceRandom;
-    
+
     use crate::parse;
 
     pub fn solve(file: String) -> u64 {
@@ -63,13 +63,13 @@ pub mod part2 {
             for (key, replace) in map.clone().into_iter() {
                 if current.contains(&key) {
                     current = current.replacen(&key, &replace, 1);
-                    count+=1;
+                    count += 1;
                     changed = true;
                     break;
                 }
             }
-            
-            if ! changed {
+
+            if !changed {
                 current = target.to_string();
                 count = 0;
                 map.shuffle(&mut rng);

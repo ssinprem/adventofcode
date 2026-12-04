@@ -57,7 +57,7 @@ pub mod part1 {
     fn get_ignore_list(map: &Grid<Option<usize>>) -> HashSet<usize> {
         let mut ignore_origin: HashSet<usize> = HashSet::new();
         let cols = map.cols();
-        let rows  = map.rows();
+        let rows = map.rows();
         for y in 0..rows {
             if let Some(left) = map.get(y, 0)
                 && let Some(id) = left

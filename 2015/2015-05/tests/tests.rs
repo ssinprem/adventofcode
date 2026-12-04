@@ -1,7 +1,7 @@
 use aoc_2015_05::*;
 
 #[test]
-fn example_part1(){
+fn example_part1() {
     assert_eq!(true, part1::is_valid("ugknbfddgicrmopn".to_string()));
     assert_eq!(true, part1::is_valid("aaa".to_string()));
     assert_eq!(false, part1::is_valid("jchzalrnumimnmhp".to_string()));
@@ -10,7 +10,7 @@ fn example_part1(){
 }
 
 #[test]
-fn example_part2(){
+fn example_part2() {
     assert_eq!(true, part2::is_valid("qjhvhtzxzqqjkmpb".to_string()));
     assert_eq!(true, part2::is_valid("xxyxx".to_string()));
     assert_eq!(true, part2::is_valid("xyxy".to_string()));

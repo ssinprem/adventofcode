@@ -34,21 +34,23 @@ pub fn parse(file: String) -> UnGraph<String, ()> {
 }
 
 pub mod part1 {
+    use crate::parse;
+    use petgraph::graph::*;
+    use petgraph::{algo::kosaraju_scc, visit::EdgeRef};
+    use rand::seq::IndexedRandom;
     use std::cmp::Reverse;
     use std::collections::{HashMap, VecDeque};
-    use crate::parse;
-    use petgraph::{algo::kosaraju_scc, visit::EdgeRef};
-    use petgraph::graph::*;
-    use rand::seq::IndexedRandom;
 
     pub fn remove_3_edge(graph: &UnGraph<String, ()>) -> Option<UnGraph<String, ()>> {
-        let nodes : Vec<NodeIndex> = graph.node_indices().collect();
+        let nodes: Vec<NodeIndex> = graph.node_indices().collect();
         let mut edge_count = HashMap::new();
         let mut rng = rand::rng();
 
         for _ in 0..300 {
             if let (Some(start), Some(end)) = (nodes.choose(&mut rng), nodes.choose(&mut rng)) {
-                if start == end { continue; }
+                if start == end {
+                    continue;
+                }
 
                 if let Some(path_edges) = find_path(graph, *start, *end) {
                     for edge in path_edges {
@@ -59,13 +61,9 @@ pub mod part1 {
         }
 
         let mut edge_list: Vec<_> = edge_count.iter().collect();
-        edge_list.sort_by_key(|(_e,v)| Reverse(*v));
+        edge_list.sort_by_key(|(_e, v)| Reverse(*v));
 
-        let mut targets = [
-            *edge_list[0].0,
-            *edge_list[1].0,
-            *edge_list[2].0,
-        ];
+        let mut targets = [*edge_list[0].0, *edge_list[1].0, *edge_list[2].0];
         targets.sort();
 
         let mut new_graph = graph.clone();
@@ -84,10 +82,10 @@ pub mod part1 {
         let mut visited = vec![false; graph.node_count()];
         let mut parent = HashMap::new();
         let mut queue = VecDeque::new();
-        
+
         visited[start.index()] = true;
         queue.push_back(start);
-        
+
         let mut found = false;
         while let Some(node) = queue.pop_front() {
             if node == end {
@@ -107,7 +105,9 @@ pub mod part1 {
             }
         }
 
-        if !found { return None; }
+        if !found {
+            return None;
+        }
 
         let mut path_edges = Vec::new();
         let mut curr = end;

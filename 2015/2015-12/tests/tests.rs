@@ -16,7 +16,9 @@ fn example_part1() {
 fn example_part2() {
     assert_eq!(6, part2::solve("[1,2,3]".to_string()));
     assert_eq!(4, part2::solve(r#"[1,{"c":"red","b":2},3]"#.to_string()));
-    assert_eq!(0, part2::solve(r#"{"d":"red","e":[1,2,3,4],"f":5}"#.to_string()));
+    assert_eq!(
+        0,
+        part2::solve(r#"{"d":"red","e":[1,2,3,4],"f":5}"#.to_string())
+    );
     assert_eq!(6, part2::solve(r#"[1,"red",5]"#.to_string()));
-    
 }

@@ -74,16 +74,15 @@ pub fn process(file: String) -> HashMap<String, u32> {
                     '>' => {
                         state.pop();
                     }
-                    _ => { ignore += 1; }
+                    _ => {
+                        ignore += 1;
+                    }
                 }
                 index += 1;
             }
         }
     }
-    HashMap::from([
-        ("score".to_string(), score),
-        ("ignore".to_string(), ignore)
-    ])
+    HashMap::from([("score".to_string(), score), ("ignore".to_string(), ignore)])
 }
 pub mod part1 {
     use super::process;

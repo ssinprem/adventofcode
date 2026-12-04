@@ -55,11 +55,7 @@ pub mod part1 {
             let mut max_z = 0;
             let mut support_candidates = HashSet::new();
 
-            let bottom_points: Vec<_> = brick
-                .iter()
-                .map(|p| (p.x(), p.y()))
-                .unique()
-                .collect();
+            let bottom_points: Vec<_> = brick.iter().map(|p| (p.x(), p.y())).unique().collect();
 
             for (x, y) in bottom_points {
                 if let Some((z, support_id)) = space.get(&(x, y)) {
@@ -107,9 +103,7 @@ pub mod part1 {
             .filter(|(id, _)| {
                 if let Some(supported_bricks) = supports.get(id) {
                     supported_bricks.iter().all(|supported_id| {
-                        supported_by
-                            .get(supported_id)
-                            .is_some_and(|s| s.len() > 1)
+                        supported_by.get(supported_id).is_some_and(|s| s.len() > 1)
                     })
                 } else {
                     // No bricks supported by this one, so it can be disintegrated.
@@ -139,11 +133,7 @@ pub mod part2 {
             let mut max_z = 0;
             let mut support_candidates = HashSet::new();
 
-            let bottom_points: Vec<_> = brick
-                .iter()
-                .map(|p| (p.x(), p.y()))
-                .unique()
-                .collect();
+            let bottom_points: Vec<_> = brick.iter().map(|p| (p.x(), p.y())).unique().collect();
 
             for (x, y) in bottom_points {
                 if let Some((z, support_id)) = space.get(&(x, y)) {
@@ -190,11 +180,18 @@ pub mod part2 {
         for (id, _) in &bricks {
             let mut falling = HashSet::new();
             falling.insert(*id);
-            let mut queue: Vec<u32> = supports.get(id).cloned().unwrap_or_default().into_iter().collect();
+            let mut queue: Vec<u32> = supports
+                .get(id)
+                .cloned()
+                .unwrap_or_default()
+                .into_iter()
+                .collect();
 
             while let Some(brick_to_check) = queue.pop() {
-                if supported_by.get(&brick_to_check).is_some_and(|s| s.is_subset(&falling))
-                    && falling.insert(brick_to_check) 
+                if supported_by
+                    .get(&brick_to_check)
+                    .is_some_and(|s| s.is_subset(&falling))
+                    && falling.insert(brick_to_check)
                     && let Some(supported_by_brick) = supports.get(&brick_to_check)
                 {
                     queue.extend(supported_by_brick);

@@ -14,7 +14,7 @@ pub fn parse(file: String) -> HashMap<usize, usize> {
 pub fn process(slots: &mut HashMap<usize, (usize, bool, usize)>) {
     for (pos, inc, max) in slots.values_mut() {
         if *inc {
-            if *pos < (*max - 1){
+            if *pos < (*max - 1) {
                 *pos += 1;
             } else {
                 *pos -= 1;
@@ -33,7 +33,7 @@ pub fn process(slots: &mut HashMap<usize, (usize, bool, usize)>) {
 
 pub fn _display(slots: &HashMap<usize, (usize, bool, usize)>) {
     let max_slots = slots.keys().copied().max().unwrap();
-    let max_val = slots.values().map(|(_,_,max)| *max).max().unwrap();
+    let max_val = slots.values().map(|(_, _, max)| *max).max().unwrap();
 
     for i in 0..=max_slots {
         if !slots.contains_key(&i) {
@@ -61,9 +61,7 @@ pub fn _display(slots: &HashMap<usize, (usize, bool, usize)>) {
     println!();
     for row in 1..=max_val {
         for i in 0..=max_slots {
-            if !slots.contains_key(&i)
-            || row >= slots.get(&i).unwrap().2
-            {
+            if !slots.contains_key(&i) || row >= slots.get(&i).unwrap().2 {
                 // print!("    ");
             } else {
                 print!("[");
@@ -77,7 +75,6 @@ pub fn _display(slots: &HashMap<usize, (usize, bool, usize)>) {
         }
         println!();
     }
-
 }
 pub mod part1 {
     use std::collections::HashMap;
@@ -124,7 +121,7 @@ pub mod part2 {
             process(&mut original);
             for index in 0..=max_id {
                 if let Some((pos, _, _)) = slots.get(&index)
-                && *pos == 0
+                    && *pos == 0
                 {
                     found = true;
                     break;

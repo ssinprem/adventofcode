@@ -50,7 +50,7 @@ pub fn turn(dir: (isize, isize), turn: Turn) -> (isize, isize) {
 pub enum State {
     Weakened,
     Flagged,
-    Infected
+    Infected,
 }
 pub fn _display(virus: &HashMap<(isize, isize), State>, pos: (isize, isize), dir: (isize, isize)) {
     // let min_x = virus.iter().map(|(x,_)|*x).min().unwrap();
@@ -102,7 +102,7 @@ pub fn _display(virus: &HashMap<(isize, isize), State>, pos: (isize, isize), dir
 
 pub mod part1 {
 
-    use crate::{Turn, State, parse, turn};
+    use crate::{State, Turn, parse, turn};
 
     pub fn solve(file: String) -> usize {
         let mut virus = parse(file);
@@ -132,7 +132,7 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    use crate::{Turn, State, parse, turn};
+    use crate::{State, Turn, parse, turn};
 
     pub fn solve(file: String) -> usize {
         let mut virus = parse(file);

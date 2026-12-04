@@ -41,13 +41,15 @@ pub mod part1 {
         for mc1 in tmc {
             let second_nexts: Vec<_> = adj_list.get(mc1).unwrap().iter().collect();
             for mc2 in second_nexts {
-                let third_nexts: Vec<_> = adj_list.get(mc2).unwrap()
-                    .iter().filter(|mc| mc != &mc1)
+                let third_nexts: Vec<_> = adj_list
+                    .get(mc2)
+                    .unwrap()
+                    .iter()
+                    .filter(|mc| mc != &mc1)
                     .collect();
                 for mc3 in third_nexts {
                     let loop_back = adj_list.get(mc3).unwrap();
-                    if loop_back.contains(mc1)
-                    {
+                    if loop_back.contains(mc1) {
                         let mut group = vec![mc1.to_string(), mc2.to_string(), mc3.to_string()];
                         group.sort();
                         groups.insert(group);

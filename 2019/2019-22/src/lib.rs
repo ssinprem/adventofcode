@@ -79,18 +79,15 @@ pub mod part1 {
 pub mod part2 {
     use crate::{Order, parse};
 
-    pub fn solve(
-        file: String,
-        card_nums: u128,
-        times: u128,
-        card_at: u128,
-    ) -> u128 {
+    pub fn solve(file: String, card_nums: u128, times: u128, card_at: u128) -> u128 {
         let orders = parse(file);
-        
+
         let pow = |mut x: u128, mut e: u128| -> u128 {
             let mut result = 1;
             while e > 0 {
-                if e & 1 == 1 { result = result * x % card_nums; }
+                if e & 1 == 1 {
+                    result = result * x % card_nums;
+                }
                 x = x * x % card_nums;
                 e >>= 1;
             }
@@ -130,9 +127,8 @@ pub mod part2 {
             step_a = step_a * step_a % card_nums;
             m >>= 1;
         }
-        
+
         let a_inverse = pow(total_a, card_nums - 2);
         (card_at + card_nums - total_b) % card_nums * a_inverse % card_nums
-
     }
 }

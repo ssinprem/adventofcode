@@ -48,8 +48,7 @@ pub mod part1 {
             .iter()
             .filter_map(|n| {
                 let res = dijkstra(&graph, *com_nodes, Some(*n), |_| 1);
-                res
-                    .iter()
+                res.iter()
                     .find_map(|(k, v)| if k == n { Some(*v as usize) } else { None })
             })
             .sum::<usize>()

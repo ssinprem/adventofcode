@@ -1,6 +1,6 @@
-use regex::Regex;
-use std::collections::{VecDeque, HashMap, HashSet};
 use itertools::Itertools;
+use regex::Regex;
+use std::collections::{HashMap, HashSet, VecDeque};
 
 fn parse(file: String) -> Vec<(usize, usize)> {
     let mut name_to_id = HashMap::new();
@@ -37,7 +37,7 @@ fn parse(file: String) -> Vec<(usize, usize)> {
 
 fn is_safe(pairs: &[(usize, usize)]) -> bool {
     for floor_idx in 0..4 {
-        if pairs.iter().any(|(gen_floor, _)| gen_floor==&floor_idx) {
+        if pairs.iter().any(|(gen_floor, _)| gen_floor == &floor_idx) {
             // if there is a generator, check for unprotected chips
             for &(gen_floor, chip_floor) in pairs {
                 // if a chip is on this floor, but its generator is not
@@ -50,7 +50,6 @@ fn is_safe(pairs: &[(usize, usize)]) -> bool {
     true
 }
 
-
 fn is_finished(pairs: &[(usize, usize)]) -> bool {
     pairs.iter().all(|&(g, c)| g == 3 && c == 3)
 }
@@ -61,7 +60,7 @@ pub fn moving(initial_pairs: Vec<(usize, usize)>) -> u32 {
 
     let mut initial_pairs = initial_pairs;
     initial_pairs.sort();
-    
+
     // The state is defined by the elevator's floor and the floor of each pair of items.
     // A pair is a (generator, microchip).
     // The item names don't matter, only their pairings. So we can represent the state
@@ -99,9 +98,11 @@ pub fn moving(initial_pairs: Vec<(usize, usize)>) -> u32 {
 
                     let mut next_pairs = pairs.clone();
                     for &&(id, item_type) in &items_to_move {
-                        if item_type == 0 { // generator
+                        if item_type == 0 {
+                            // generator
                             next_pairs[id].0 = next_floor as usize;
-                        } else { // chip
+                        } else {
+                            // chip
                             next_pairs[id].1 = next_floor as usize;
                         }
                     }
@@ -121,7 +122,6 @@ pub fn moving(initial_pairs: Vec<(usize, usize)>) -> u32 {
 
     unreachable!();
 }
-
 
 pub mod part1 {
     use super::*;

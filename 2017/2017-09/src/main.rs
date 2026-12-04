@@ -1,6 +1,6 @@
+use aoc_2017_09::*;
 use std::error::Error;
 use std::fs::read_to_string;
-use aoc_2017_09::*;
 
 fn main() -> Result<(), Box<dyn Error>> {
     let file = read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/input.txt"))?;

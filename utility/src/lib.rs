@@ -20,7 +20,7 @@ pub fn gcd(mut a: usize, mut b: usize) -> usize {
 }
 
 pub fn lcm(a: usize, b: usize) -> usize {
-    a / gcd(a,b) * b
+    a / gcd(a, b) * b
 }
 
 #[macro_export]

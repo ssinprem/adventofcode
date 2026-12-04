@@ -105,11 +105,15 @@ pub fn find_path(grid: &Grid<char>, curr: (isize, isize), target: (isize, isize)
         .collect::<Vec<String>>()
 }
 
-pub fn get_best_length(steps: String, deep: usize, gbest: &mut HashMap::<(String, usize), usize>) -> usize {
+pub fn get_best_length(
+    steps: String,
+    deep: usize,
+    gbest: &mut HashMap<(String, usize), usize>,
+) -> usize {
     if let Some(score) = gbest.get(&(steps.to_string(), deep)) {
-        return *score
+        return *score;
     }
-    
+
     if deep == 0 {
         return steps.len();
     }

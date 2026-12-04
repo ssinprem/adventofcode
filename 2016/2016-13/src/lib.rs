@@ -98,15 +98,11 @@ pub fn dijkstra_all_(
     start: (usize, usize),
     max_cost: usize,
 ) -> Vec<(usize, usize)> {
-    let vec = dijkstra_all(
-        &Pos(start.0, start.1),
-        |p| p.nearby_cell(maps)
-    );
+    let vec = dijkstra_all(&Pos(start.0, start.1), |p| p.nearby_cell(maps));
 
-    vec
-        .into_iter()
+    vec.into_iter()
         .filter(|(_, (_jump, cost))| *cost <= max_cost)
-        .map(|(p,_)| (p.0, p.1))
+        .map(|(p, _)| (p.0, p.1))
         .collect::<Vec<(usize, usize)>>()
 }
 
@@ -129,7 +125,7 @@ pub mod part2 {
         let (fev, _x, _y) = parse(file);
         let maps = generate_map(fev, 40, 40);
         let mut list = dijkstra_all_(&maps, (1, 1), 50);
-        list.push((1,1));
+        list.push((1, 1));
         println!("{}", _display(&maps, &list));
         list.len() as u64
     }

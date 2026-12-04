@@ -18,7 +18,9 @@ pub mod part1 {
                 count += 1;
             }
         }
-        if count > 0 && let Some(k) = keep {
+        if count > 0
+            && let Some(k) = keep
+        {
             output += format!("{count}{}", k).as_str();
         }
         output
@@ -32,4 +34,3 @@ pub mod part1 {
         str.len() as u64
     }
 }
-

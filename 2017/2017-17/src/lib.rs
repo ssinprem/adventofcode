@@ -21,7 +21,7 @@ pub mod part2 {
 
         let mut target = 0;
 
-        for (size,i) in (1..).zip(1..=50_000_000) {
+        for (size, i) in (1..).zip(1..=50_000_000) {
             current = (current + steps) % size + 1;
             if current == 1 {
                 target = i;

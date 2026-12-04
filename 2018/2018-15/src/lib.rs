@@ -366,9 +366,7 @@ pub mod part2 {
                 .collect::<HashMap<_, _>>();
             loop {
                 if let Some(outcome) = lets_fight(&mut units, &grid, full_rounds) {
-                    println!(
-                        "-- With elf atk {elf_atk} - (last turn) after {full_rounds} round"
-                    );
+                    println!("-- With elf atk {elf_atk} - (last turn) after {full_rounds} round");
                     _display(&grid, &units);
                     // Elf win without single death
                     if units.iter().filter(|(_, unit)| unit.team == 'E').count() == elf_num {

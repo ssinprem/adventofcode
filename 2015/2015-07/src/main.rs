@@ -2,7 +2,7 @@ use aoc_2015_07::*;
 use std::error::Error;
 use std::fs::read_to_string;
 
-fn main() -> Result<(), Box<dyn Error>>{
+fn main() -> Result<(), Box<dyn Error>> {
     let file = read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/input.txt"))?;
     let hm = part1::solve(file.clone());
     println!("part1 a = {:?}", hm.get("a"));

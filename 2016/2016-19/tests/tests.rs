@@ -8,8 +8,8 @@ test_case_n!(example,
 );
 
 #[test]
-fn part2_model(){
+fn part2_model() {
     for i in 1..1000 {
-        println!("{i:<4}  {:?}",part2::solve(format!("{}", i)));
+        println!("{i:<4}  {:?}", part2::solve(format!("{}", i)));
     }
 }

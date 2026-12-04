@@ -42,7 +42,7 @@ pub mod part2 {
     pub fn decompress_len(file: String) -> u64 {
         let string = file.to_string();
         let regex = Regex::new(r"\(([0-9]+)x([0-9]+)\)(.*)").unwrap();
-        if let Some(caps)  = regex.captures(&string) {
+        if let Some(caps) = regex.captures(&string) {
             if let Some(size_txt) = caps.get(1)
                 && let Some(times_txt) = caps.get(2)
                 && let Ok(size) = size_txt.as_str().parse::<usize>()
@@ -54,9 +54,7 @@ pub mod part2 {
                 let (_, target) = string.split_once(")").expect("cannot find ')'");
                 let mut target = target.to_string();
                 let back = target.split_off(size);
-                front.len() as u64
-                 + decompress_len(target) * times
-                 + decompress_len(back)
+                front.len() as u64 + decompress_len(target) * times + decompress_len(back)
             } else {
                 unreachable!()
             }

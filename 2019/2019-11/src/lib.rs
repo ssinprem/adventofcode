@@ -259,7 +259,7 @@ pub mod part2 {
             dir: N,
             is_move_next: false,
         };
-        paint.insert((0,0), 1);
+        paint.insert((0, 0), 1);
 
         loop {
             let input = paint.get(&robot.pos).unwrap_or(&0);

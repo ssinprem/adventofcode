@@ -23,17 +23,14 @@ pub mod part2 {
         while code.contains("_") {
             let value = format!("{file}{n}");
             let hash = format!("{:x}", md5::compute(value));
-            if hash.starts_with("00000") 
-            && let Some(pos) = hash.chars().nth(5)
-            && let Ok(pos) = format!("{pos}").as_str().parse::<usize>()
-            && pos <= 7
-            && code.chars().nth(pos) == Some('_')
-            && let Some(char) = hash.chars().nth(6)
+            if hash.starts_with("00000")
+                && let Some(pos) = hash.chars().nth(5)
+                && let Ok(pos) = format!("{pos}").as_str().parse::<usize>()
+                && pos <= 7
+                && code.chars().nth(pos) == Some('_')
+                && let Some(char) = hash.chars().nth(6)
             {
-                code.replace_range(
-                    pos..pos+1, 
-                    format!("{char}").as_str()
-                );
+                code.replace_range(pos..pos + 1, format!("{char}").as_str());
                 println!("{code}");
             }
             n += 1;

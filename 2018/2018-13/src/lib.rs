@@ -152,8 +152,9 @@ pub fn check_crash(
 
     for (a_id, cart_a) in last_carts.iter().enumerate() {
         for (b_id, cart_b) in carts.iter().enumerate() {
-            if cart_a.0 == cart_b.0 && cart_a.1 == cart_b.1 
-            && !pairs.contains(&(a_id, b_id)) || !pairs.contains(&(b_id, a_id)) {
+            if cart_a.0 == cart_b.0 && cart_a.1 == cart_b.1 && !pairs.contains(&(a_id, b_id))
+                || !pairs.contains(&(b_id, a_id))
+            {
                 pairs.push((a_id, b_id));
             }
         }
@@ -238,7 +239,7 @@ pub mod part2 {
             let last_carts = carts.clone();
             carts = tick(&grid, carts);
             if let pairs = check_crash(&carts, &last_carts)
-                && ! pairs.is_empty()
+                && !pairs.is_empty()
             {
                 let mut remove = pairs
                     .iter()

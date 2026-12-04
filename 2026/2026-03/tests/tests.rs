@@ -146,4 +146,3 @@ test_case_n!(example_196sqaure,
 #######
 #######",
     part2: (part2::solve, 196));
-

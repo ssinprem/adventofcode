@@ -1,6 +1,5 @@
 fn parse(file: String) -> Vec<u64> {
-    file
-        .lines()
+    file.lines()
         .map(|line| line.parse::<u64>().unwrap())
         .collect()
 }

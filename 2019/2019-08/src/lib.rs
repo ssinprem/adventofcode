@@ -6,8 +6,7 @@ pub fn parse(file: String, size: (usize, usize)) -> Vec<Vec<String>> {
         .map(|chunk| chunk.iter().collect::<String>())
         .collect::<Vec<_>>();
 
-    line
-        .chunks(size.1)
+    line.chunks(size.1)
         .map(|layer| layer.to_vec())
         .collect::<Vec<_>>()
 }
@@ -16,7 +15,6 @@ pub mod part1 {
     use crate::parse;
 
     pub fn solve(file: String, size: (usize, usize)) -> usize {
-
         let layers = parse(file, size);
 
         let min = layers
@@ -45,8 +43,8 @@ pub mod part2 {
         let mut seen = vec![vec!['2'; size.0]; size.1];
 
         for layer in layers {
-            for (y,line) in layer.iter().enumerate() {
-                for (x,char) in line.chars().enumerate() {
+            for (y, line) in layer.iter().enumerate() {
+                for (x, char) in line.chars().enumerate() {
                     if seen[y][x] == '2' {
                         let pix = seen.get_mut(y).unwrap().get_mut(x).unwrap();
                         *pix = char;
@@ -55,14 +53,17 @@ pub mod part2 {
             }
         }
 
-        seen.iter().map(|line| 
-            line.iter().map(|char| {
-                match *char {
-                    '1' => '#',
-                    '0' => ' ',
-                    _ => '?'
-                }
-            }).collect::<String>()
-        ).collect::<Vec<String>>().join("\n")
+        seen.iter()
+            .map(|line| {
+                line.iter()
+                    .map(|char| match *char {
+                        '1' => '#',
+                        '0' => ' ',
+                        _ => '?',
+                    })
+                    .collect::<String>()
+            })
+            .collect::<Vec<String>>()
+            .join("\n")
     }
 }

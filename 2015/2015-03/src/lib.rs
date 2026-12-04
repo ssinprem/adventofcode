@@ -2,7 +2,7 @@ pub mod part1 {
     use std::collections::HashSet;
     pub fn solve(file: String) -> u64 {
         let mut history = HashSet::new();
-        let mut curr = (0,0);
+        let mut curr = (0, 0);
         history.insert(curr);
         file.chars().for_each(|step| {
             match step {
@@ -22,11 +22,11 @@ pub mod part2 {
     use std::collections::HashSet;
     pub fn solve(file: String) -> u64 {
         let mut history = HashSet::new();
-        let mut santa = (0,0);
-        let mut robot = (0,0);
+        let mut santa = (0, 0);
+        let mut robot = (0, 0);
         history.insert(santa);
-        file.chars().enumerate().for_each(|(n,step)| {
-            if n %2 == 0 {
+        file.chars().enumerate().for_each(|(n, step)| {
+            if n % 2 == 0 {
                 match step {
                     '^' => santa = (santa.0, santa.1 - 1),
                     'v' => santa = (santa.0, santa.1 + 1),

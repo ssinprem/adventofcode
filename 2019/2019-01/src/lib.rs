@@ -16,7 +16,7 @@ pub mod part1 {
 }
 
 pub mod part2 {
-use crate::fuel;
+    use crate::fuel;
 
     pub fn solve(file: String) -> usize {
         file.lines()
@@ -26,7 +26,7 @@ use crate::fuel;
                 let mut fuels = fuel(mass);
                 tank += fuels;
                 while let fuel_for_fuel = fuel(fuels)
-                && fuel_for_fuel > 0
+                    && fuel_for_fuel > 0
                 {
                     tank += fuel_for_fuel;
                     fuels = fuel_for_fuel;

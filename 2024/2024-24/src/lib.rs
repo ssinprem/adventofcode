@@ -17,17 +17,16 @@ pub fn get_value(logic: &Logic) -> Option<bool> {
     }
 }
 
-
 pub mod part1 {
     use super::*;
-    
+
     pub fn parse(file: String) -> HashMap<String, Logic> {
         let regex = Regex::new(
             r"(?:([a-z0-9]+): ([0-1]))|(?:([a-z0-9]+) (OR|AND|XOR) ([a-z0-9]+) -> ([a-z0-9]+))",
         )
         .unwrap();
         let caps = regex.captures_iter(&file);
-    
+
         caps.filter_map(|cap| {
             if let Some(var) = cap.get(1)
                 && let Some(val) = cap.get(2)
@@ -56,7 +55,7 @@ pub mod part1 {
         })
         .collect()
     }
-    
+
     pub fn process(map: &mut HashMap<String, Logic>) {
         loop {
             let mut changes = Vec::new();
@@ -91,17 +90,17 @@ pub mod part1 {
                     }
                 }
             }
-    
+
             if changes.is_empty() {
                 break;
             }
-    
+
             for (name, new_logic) in changes {
                 map.insert(name, new_logic);
             }
         }
     }
-    
+
     pub fn solve(file: String) -> u64 {
         let mut map = parse(file);
 
@@ -126,7 +125,7 @@ pub mod part1 {
 
 pub mod part2 {
 
-use super::*;
+    use super::*;
 
     pub fn parse(file: String) -> Vec<(String, Logic)> {
         let regex = Regex::new(
@@ -134,7 +133,7 @@ use super::*;
         )
         .unwrap();
         let caps = regex.captures_iter(&file);
-    
+
         caps.filter_map(|cap| {
             if let Some(var) = cap.get(1)
                 && let Some(val) = cap.get(2)
@@ -159,9 +158,10 @@ use super::*;
                     "khg" => "tvb",
                     "z33" => "gst",
                     "gst" => "z33",
-                    n => n
-                }.to_string();
-    
+                    n => n,
+                }
+                .to_string();
+
                 match op {
                     "OR" => Some((target, Logic::OR(op1, op2))),
                     "AND" => Some((target, Logic::AND(op1, op2))),
@@ -176,12 +176,12 @@ use super::*;
     }
 
     pub fn find_deep(map: &Vec<(String, Logic)>, name: String) -> String {
-        let logic = &map.iter().find(|(nname,_logic)| *nname == name).unwrap().1;
+        let logic = &map.iter().find(|(nname, _logic)| *nname == name).unwrap().1;
         match logic {
             Logic::AND(op1, op2) => {
                 let mut vec = [
                     find_deep(map, op1.to_string()),
-                    find_deep(map, op2.to_string())
+                    find_deep(map, op2.to_string()),
                 ];
                 vec.sort();
                 "(".to_string() + &vec[0] + "&" + &vec[1] + ")"
@@ -189,7 +189,7 @@ use super::*;
             Logic::OR(op1, op2) => {
                 let mut vec = [
                     find_deep(map, op1.to_string()),
-                    find_deep(map, op2.to_string())
+                    find_deep(map, op2.to_string()),
                 ];
                 vec.sort();
                 "(".to_string() + &vec[0] + "|" + &vec[1] + ")"
@@ -197,45 +197,44 @@ use super::*;
             Logic::XOR(op1, op2) => {
                 let mut vec = [
                     find_deep(map, op1.to_string()),
-                    find_deep(map, op2.to_string())
+                    find_deep(map, op2.to_string()),
                 ];
                 vec.sort();
                 "(".to_string() + &vec[0] + "^" + &vec[1] + ")"
             }
-            Logic::Value(_val) => {
-                name.to_string()
-            }
+            Logic::Value(_val) => name.to_string(),
         }
     }
 
     pub fn solve(file: String) -> u64 {
         let map = parse(file);
-        let string_map: Vec<(String,String,Vec<_>)> = map.iter().clone()
-            .map(|(name,_logic)| {
+        let string_map: Vec<(String, String, Vec<_>)> = map
+            .iter()
+            .clone()
+            .map(|(name, _logic)| {
                 let string = find_deep(&map, name.to_string());
                 let regex = Regex::new(r"\([x|y](\d\d)(&|\^)[x|y](\d\d)\)").unwrap();
-                let set = regex.captures_iter(&string.clone())
-                .map(|cap| {
-                    (
-                        cap.get(1).unwrap().as_str().to_string(),
-                        cap.get(2).unwrap().as_str().to_string()
-                    )
-                }).collect::<Vec<_>>();
-                let mut vec = set.iter()
-                    .map(|(s1,s2)| (s1.to_string(),s2.to_string()))
+                let set = regex
+                    .captures_iter(&string.clone())
+                    .map(|cap| {
+                        (
+                            cap.get(1).unwrap().as_str().to_string(),
+                            cap.get(2).unwrap().as_str().to_string(),
+                        )
+                    })
                     .collect::<Vec<_>>();
-                vec.sort_by_key(|(s1,s2)| {
-                    (s1.to_string(), std::cmp::Reverse(s2.to_string()))
-                });
-                let vec = vec.iter().map(|(s1,s2)| {
-                    s1.to_string() + s2.as_str() 
-                }).collect();
-                (
-                    name.to_string(),
-                    string,
-                    vec
-                )
-            }).collect::<Vec<(String,String,_)>>();
+                let mut vec = set
+                    .iter()
+                    .map(|(s1, s2)| (s1.to_string(), s2.to_string()))
+                    .collect::<Vec<_>>();
+                vec.sort_by_key(|(s1, s2)| (s1.to_string(), std::cmp::Reverse(s2.to_string())));
+                let vec = vec
+                    .iter()
+                    .map(|(s1, s2)| s1.to_string() + s2.as_str())
+                    .collect();
+                (name.to_string(), string, vec)
+            })
+            .collect::<Vec<(String, String, _)>>();
         let sort_map: Vec<_> = string_map.iter().clone().collect();
         // sort_map.sort_by_key(|(name,_)| name.to_string());
         sort_map.iter().for_each(|(name, string, vec)| {
@@ -246,32 +245,29 @@ use super::*;
                 let mut found = true;
                 println!();
                 print!("{name} => ");
-                
+
                 // println!("{vec:?}");
                 let num = name.strip_prefix("z").unwrap().parse::<u64>().unwrap();
                 for n in 0..=num {
-                    if n>0 {
-                        let carry = format!("(x{:02}&y{:02})", n-1, n-1);
-                        if !string.contains(&carry)
-                        {
+                    if n > 0 {
+                        let carry = format!("(x{:02}&y{:02})", n - 1, n - 1);
+                        if !string.contains(&carry) {
                             found = false;
                             println!();
                             println!("❌ not found 'carry' {carry}");
                         }
                     }
-                    if num == 0 || n == 0 || (num == 45 && n == 45)
-                    {
+                    if num == 0 || n == 0 || (num == 45 && n == 45) {
                         // z45 is special and doesn't have a half adder part
                     } else {
                         let mut output = format!("(x{:02}^y{:02})", n, n);
-                        if n==num {
+                        if n == num {
                             output = "^".to_string() + output.as_str();
                         } else {
                             output = "&".to_string() + output.as_str();
                         }
                         // print!("find {output}");
-                        if !string.contains(&output)
-                        {
+                        if !string.contains(&output) {
                             found = false;
                             println!();
                             println!("❌ not found 'output' {output}");
@@ -299,12 +295,12 @@ use super::*;
                     let mut n = 1;
                     let mut result = String::new();
                     loop {
-                        let mut carry = format!("(x{:02}&y{:02})", n-1, n-1);
+                        let mut carry = format!("(x{:02}&y{:02})", n - 1, n - 1);
                         if n != 1 {
                             carry = "|".to_string() + carry.as_str();
                         }
                         if string.contains(&carry) {
-                            result = format!("⚠️ full carry {:02}", n-1);
+                            result = format!("⚠️ full carry {:02}", n - 1);
                         } else {
                             break;
                         }

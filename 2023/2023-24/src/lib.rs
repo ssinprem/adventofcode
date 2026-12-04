@@ -131,11 +131,11 @@ pub mod part2 {
                         continue;
                     }
 
-                    let vz = (cz1-cz0) / (t1 - t0);
+                    let vz = (cz1 - cz0) / (t1 - t0);
                     let pz = cz0 - t0 * vz;
 
                     println!("{} {} {}", px, py, pz);
-                    return (px+py+pz) as u64;
+                    return (px + py + pz) as u64;
                 }
             }
         }

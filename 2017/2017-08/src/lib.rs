@@ -4,8 +4,8 @@ use std::collections::HashMap;
 pub fn solve(file: String) -> (HashMap<String, i32>, HashMap<String, i32>) {
     let mut max = HashMap::new();
     let mut reg = HashMap::new();
-    let regex = Regex::new(r"(\w+) (inc|dec) (-{0,1}[0-9]+) if (\w+) ([<>=!]+) (-{0,1}[0-9]+)")
-        .unwrap();
+    let regex =
+        Regex::new(r"(\w+) (inc|dec) (-{0,1}[0-9]+) if (\w+) ([<>=!]+) (-{0,1}[0-9]+)").unwrap();
 
     file.lines().for_each(|line| {
         if let Some(matched) = regex.captures(line)
@@ -49,22 +49,24 @@ pub fn solve(file: String) -> (HashMap<String, i32>, HashMap<String, i32>) {
                     "dec" => *reg_value -= oprand,
                     _ => unreachable!(),
                 }
-                max.entry(reg_name).and_modify(|v| {
-                    if *v < *reg_value {
-                        *v = *reg_value
-                    }
-                }).or_insert(*reg_value);
+                max.entry(reg_name)
+                    .and_modify(|v| {
+                        if *v < *reg_value {
+                            *v = *reg_value
+                        }
+                    })
+                    .or_insert(*reg_value);
             }
         } else {
             unreachable!()
         }
     });
-    (reg,max)
+    (reg, max)
 }
 
 pub mod part1 {
     pub fn solve(file: String) -> i32 {
-        let (reg,_max) = crate::solve(file);
+        let (reg, _max) = crate::solve(file);
         *reg.values().max().unwrap()
     }
 }

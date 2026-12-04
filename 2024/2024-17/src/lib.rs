@@ -40,12 +40,13 @@ pub fn run(reg: &[u64], ops: &[usize]) -> (Vec<u64>, Vec<u64>) {
             /*adv*/ 0 => reg[0] /= 2_u64.pow(combo_oprand as u32) as u64,
             /*bxl*/ 1 => reg[1] ^= literal_operand,
             /*bst*/ 2 => reg[1] = combo_oprand % 8,
-            /*jnz*/ 3 => {
-                        if reg[0] != 0 {
-                            pc = literal_operand as usize;
-                            continue;
-                        }
-                    }
+            /*jnz*/
+            3 => {
+                if reg[0] != 0 {
+                    pc = literal_operand as usize;
+                    continue;
+                }
+            }
             /*bxc*/ 4 => reg[1] ^= reg[2],
             /*out*/ 5 => output.push(combo_oprand % 8),
             /*bdv*/ 6 => reg[1] = reg[0] / 2_u32.pow(combo_oprand as u32) as u64,
@@ -58,14 +59,13 @@ pub fn run(reg: &[u64], ops: &[usize]) -> (Vec<u64>, Vec<u64>) {
     (reg, output)
 }
 
-
 pub mod part1 {
     use super::*;
 
     pub fn solve(file: String) -> String {
         let (reg, ops) = parse(file);
         println!("{reg:?}  {ops:?}");
-        let (new_reg,output) = run(&reg,&ops);
+        let (new_reg, output) = run(&reg, &ops);
         println!("{new_reg:?}  {output:?}");
 
         output
@@ -82,34 +82,32 @@ pub mod part2 {
     pub fn solve(file: String) -> u64 {
         let (reg, ops) = parse(file);
         println!("{reg:?}  {ops:?}");
-        let (new_reg,output) = run(&reg,&ops);
+        let (new_reg, output) = run(&reg, &ops);
         println!("{new_reg:?}  {output:?}");
         let mut old_a;
         let mut a = 0;
         loop {
-            let (_, new_output) = run(&[a,0,0], &ops);
-            if new_output.to_vec()
-            == 
-            ops.iter().map(|&o| o as u64).collect::<Vec<u64>>() {
-            
+            let (_, new_output) = run(&[a, 0, 0], &ops);
+            if new_output.to_vec() == ops.iter().map(|&o| o as u64).collect::<Vec<u64>>() {
                 return a;
             }
             old_a = a;
             if new_output.len() > ops.len() {
                 a /= 2;
             } else if new_output.len() < ops.len() {
-                a= a*101/100+1;
-            } else if ops.len() > 8 &&
-                let Some(x) = (0..10).find(|&b| {
-                *new_output.iter().nth_back(b).unwrap() !=
-                *ops.iter().nth_back(b).unwrap() as u64
-            }) {
+                a = a * 101 / 100 + 1;
+            } else if ops.len() > 8
+                && let Some(x) = (0..10).find(|&b| {
+                    *new_output.iter().nth_back(b).unwrap()
+                        != *ops.iter().nth_back(b).unwrap() as u64
+                })
+            {
                 let diff = ops.len() as u64 - x as u64;
-                a += (3_u32.pow(diff as u32)+1) as u64 * 15
+                a += (3_u32.pow(diff as u32) + 1) as u64 * 15
             } else {
                 a += 1;
             }
             println!("{a} -> {new_output:?}  diff = {}", a as i64 - old_a as i64);
-        };
+        }
     }
 }

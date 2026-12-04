@@ -9,40 +9,40 @@ fn optimized() {
     let mut g;
     let mut h = 0;
 
-    b=79;
-    c=b;
+    b = 79;
+    c = b;
     // jnz a 2
     // jnz 1 5
     if a != 0 {
-        b*=100;
-        b+=100000;
-        c=b;
-        c+=17000;
+        b *= 100;
+        b += 100000;
+        c = b;
+        c += 17000;
     }
     loop {
-        f=1;
-        d=2;
+        f = 1;
+        d = 2;
         loop {
-            e=2;
+            e = 2;
             loop {
-                g=d;
-                g*=e;
-                g-=b;
+                g = d;
+                g *= e;
+                g -= b;
                 // jnz g 2
                 if g == 0 {
-                    f=0;
-                    e+=1;
+                    f = 0;
+                    e += 1;
                 }
-                g=e;
-                g-=b;
+                g = e;
+                g -= b;
                 // jnz g -8
                 if g == 0 {
                     break;
                 }
             }
-            d+=1;
-            g=d;
-            g-=b;
+            d += 1;
+            g = d;
+            g -= b;
             // jnz g -13
             if g == 0 {
                 break;
@@ -50,14 +50,14 @@ fn optimized() {
         }
         // jnz f 2
         if f == 0 {
-            h+=1;
-            g=b;
+            h += 1;
+            g = b;
         }
-        g-=c;
+        g -= c;
         // jnz g 2
         // jnz 1 3
         if g == 0 {
-            b+=17;
+            b += 17;
         } else {
             break;
         }
@@ -86,20 +86,19 @@ fn run() {
         false
     }
 
-    let x = 79; 
-    
+    let x = 79;
+
     let b_start = x * 100 + 100_000;
     let c_end = b_start + 17_000;
-    
+
     let mut h = 0;
-    
+
     // วนลูป b ตั้งแต่ b_start ถึง c_end โดยเพิ่มทีละ 17
     for b in (b_start..=c_end).step_by(17) {
         if is_composite(b) {
             h += 1;
         }
     }
-    
-    println!("Final value of register h: {}", h);
 
+    println!("Final value of register h: {}", h);
 }

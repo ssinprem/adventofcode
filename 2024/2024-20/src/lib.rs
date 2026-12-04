@@ -41,7 +41,7 @@ pub fn dijkstra(
         if score > *dists.get(&pos).unwrap_or(&limit) && !ignore_wall {
             continue;
         }
-        if score >= limit && ignore_wall{
+        if score >= limit && ignore_wall {
             continue;
         }
 
@@ -192,7 +192,7 @@ pub mod part2 {
 
         for &p1 in &non_wall_cells {
             let (cheat_dists, _) = dijkstra(&map, p1, 20, true);
-            for ( p2, cheat_dist) in cheat_dists {
+            for (p2, cheat_dist) in cheat_dists {
                 if map.get(p2.1, p2.0) == Some(&'#') {
                     continue;
                 }
@@ -230,8 +230,6 @@ pub mod part2 {
         }
 
         println!("{:?}", cheater_list);
-        cheater_list
-            .values()
-            .sum::<i64>() as u64
+        cheater_list.values().sum::<i64>() as u64
     }
 }

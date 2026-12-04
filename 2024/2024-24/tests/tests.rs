@@ -65,4 +65,3 @@ tgd XOR rvg -> z12
 tnw OR pbm -> gnj",
     part1: (part1::solve, 2024)
 );
-

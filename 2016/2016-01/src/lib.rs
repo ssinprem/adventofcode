@@ -45,8 +45,8 @@ pub mod part2 {
     pub fn solve(file: String) -> u64 {
         let mut head = (0, 1); // N E S W
         let mut pos: (i32, i32) = (0, 0);
-        let mut history = vec![(0,0)];
-        
+        let mut history = vec![(0, 0)];
+
         let steps = file
             .clone()
             .split(",")

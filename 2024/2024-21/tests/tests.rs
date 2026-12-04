@@ -25,10 +25,22 @@ fn test_function() {
 }
 
 #[test]
-fn test_1_25(){
+fn test_1_25() {
     let mut gbest = HashMap::new();
-    assert_eq!(get_best_length(">".to_string(), 26, &mut gbest), 20790420654);
-    assert_eq!(get_best_length("^".to_string(), 26, &mut gbest), 22411052532);
-    assert_eq!(get_best_length("v".to_string(), 26, &mut gbest), 27622800565);
-    assert_eq!(get_best_length("<".to_string(), 26, &mut gbest), 30331287706);
+    assert_eq!(
+        get_best_length(">".to_string(), 26, &mut gbest),
+        20790420654
+    );
+    assert_eq!(
+        get_best_length("^".to_string(), 26, &mut gbest),
+        22411052532
+    );
+    assert_eq!(
+        get_best_length("v".to_string(), 26, &mut gbest),
+        27622800565
+    );
+    assert_eq!(
+        get_best_length("<".to_string(), 26, &mut gbest),
+        30331287706
+    );
 }

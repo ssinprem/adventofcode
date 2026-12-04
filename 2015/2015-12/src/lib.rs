@@ -17,24 +17,31 @@ pub mod part1 {
 pub mod part2 {
     use serde_json::Value;
 
-    pub fn extract_sum(objects : Value) -> i64 {
+    pub fn extract_sum(objects: Value) -> i64 {
         if objects.is_array() {
-            objects.as_array().map(|item| {
-                item.iter().map(|value| {
-                    extract_sum(value.clone())
-                }).sum()
-            }).iter().sum()
+            objects
+                .as_array()
+                .map(|item| item.iter().map(|value| extract_sum(value.clone())).sum())
+                .iter()
+                .sum()
         } else if objects.is_object() {
-            if objects.as_object().into_iter().find(| obj | {
-                obj.values().any(|value| value == "red")
-            }).is_some() {
+            if objects
+                .as_object()
+                .into_iter()
+                .find(|obj| obj.values().any(|value| value == "red"))
+                .is_some()
+            {
                 0
             } else {
-                objects.as_object().into_iter().map(|obj| {
-                    obj.values().map(|value| {
-                        extract_sum(value.clone())
-                    }).sum::<i64>()
-                }).sum()
+                objects
+                    .as_object()
+                    .into_iter()
+                    .map(|obj| {
+                        obj.values()
+                            .map(|value| extract_sum(value.clone()))
+                            .sum::<i64>()
+                    })
+                    .sum()
             }
         } else if objects.is_i64() {
             objects.as_i64().unwrap()

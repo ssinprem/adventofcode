@@ -217,11 +217,14 @@ pub mod part2 {
                 .expect("cannot find puffy")
                 .0;
             let puffy = ((puffy_id % cols) as isize, (puffy_id / cols) as isize);
-            let mut chian = Vec::<Vec::<(isize, isize)>>::new();
+            let mut chian = Vec::<Vec<(isize, isize)>>::new();
             chian.push(vec![(puffy.0, puffy.1)]);
 
             loop {
-                let mut nexts: Vec<(isize, isize)> = chian.last_mut().unwrap().iter()
+                let mut nexts: Vec<(isize, isize)> = chian
+                    .last_mut()
+                    .unwrap()
+                    .iter()
                     .filter_map(|next| {
                         let current_item = map.get(next.1, next.0);
                         // if current cell is Space, no need check next cell
@@ -232,34 +235,35 @@ pub mod part2 {
                         }
                     })
                     .collect();
-                
+
                 for n in nexts.clone() {
                     let item = map.get(n.1, n.0);
-                    if step==Direction::Up || step==Direction::Down {
+                    if step == Direction::Up || step == Direction::Down {
                         if item == Some(&Cell::BoxL) {
-                            nexts.push((n.0+1,n.1));
+                            nexts.push((n.0 + 1, n.1));
                         }
                         if item == Some(&Cell::BoxR) {
-                            nexts.push((n.0-1,n.1));
+                            nexts.push((n.0 - 1, n.1));
                         }
                     }
                 }
-                nexts.sort_by_key(|(y,x)| *y*1000+*x );
-                nexts.dedup_by_key(|(y,x)| *y*1000+*x);
-                
-                let items : Vec<_>= nexts.iter().map(|next| {
-                    (*next, map.get(next.1, next.0))
-                }).collect();
+                nexts.sort_by_key(|(y, x)| *y * 1000 + *x);
+                nexts.dedup_by_key(|(y, x)| *y * 1000 + *x);
+
+                let items: Vec<_> = nexts
+                    .iter()
+                    .map(|next| (*next, map.get(next.1, next.0)))
+                    .collect();
                 // println!("{nexts:?} {items:?}");
-                
+
                 chian.push(nexts);
-                if items.iter().all(|(_pos, i)| *i==Some(&Cell::Space)) {
+                if items.iter().all(|(_pos, i)| *i == Some(&Cell::Space)) {
                     // println!("Pass");
 
                     // Swapping
                     chian.windows(2).rev().for_each(|rows| {
                         //println!("{:?}",rows);
-                        
+
                         let pairs = rows[1].iter().filter_map(|b| {
                             if let Some(c) = rows[0].iter().find(|c| {
                                 if step == Direction::Up || step == Direction::Down {
@@ -267,12 +271,11 @@ pub mod part2 {
                                 } else {
                                     b.1 == c.1
                                 }
-                            }){
+                            }) {
                                 Some([b, c])
                             } else {
                                 None
                             }
-                            
                         });
 
                         for pair in pairs {
@@ -283,7 +286,7 @@ pub mod part2 {
                         }
                     });
                     break;
-                } else if items.iter().any(|(_pos, i)| *i==Some(&Cell::Block)) {
+                } else if items.iter().any(|(_pos, i)| *i == Some(&Cell::Block)) {
                     // println!("Block");
                     break;
                 }

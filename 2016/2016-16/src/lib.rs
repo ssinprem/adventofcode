@@ -2,28 +2,26 @@ pub fn step1(data: String) -> String {
     let a = data.to_string();
     let mut chars = a.chars().collect::<Vec<char>>();
     chars.reverse();
-    let b = chars.iter().map(|n| {
-        match n {
+    let b = chars
+        .iter()
+        .map(|n| match n {
             '0' => '1',
             '1' => '0',
-            _ => unreachable!()
-        }
-    }).collect::<String>();
-    a + "0" + b.as_str() 
+            _ => unreachable!(),
+        })
+        .collect::<String>();
+    a + "0" + b.as_str()
 }
 
 pub fn step2(data: String) -> String {
     let mut temp = data;
     while temp.len().is_multiple_of(2) {
-        temp = temp.chars().collect::<Vec<char>>()
+        temp = temp
+            .chars()
+            .collect::<Vec<char>>()
             .chunks(2)
-            .map(|pairs| {
-                if pairs[0] == pairs[1] {
-                    '1'
-                } else {
-                    '0'
-                }
-            }).collect::<String>()
+            .map(|pairs| if pairs[0] == pairs[1] { '1' } else { '0' })
+            .collect::<String>()
     }
     temp
 }

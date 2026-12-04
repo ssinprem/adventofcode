@@ -180,7 +180,7 @@ pub mod part2 {
     use super::*;
     use std::collections::VecDeque;
 
-    fn gcd(mut a: u64,mut b: u64) -> u64 {
+    fn gcd(mut a: u64, mut b: u64) -> u64 {
         while b != 0 {
             (a, b) = (b, a % b);
         }
@@ -188,11 +188,11 @@ pub mod part2 {
     }
 
     fn lcm(a: u64, b: u64) -> u64 {
-        (a*b) / gcd(a,b)
+        (a * b) / gcd(a, b)
     }
 
-    fn lcms(list : &[u64]) -> u64 {
-        list.iter().fold(list[0],|acc, n| lcm(acc,*n))
+    fn lcms(list: &[u64]) -> u64 {
+        list.iter().fold(list[0], |acc, n| lcm(acc, *n))
     }
 
     pub fn solve(file: String) -> u64 {
@@ -218,9 +218,10 @@ pub mod part2 {
             sender.push_back(("broadcaster".to_string(), "button".to_string(), false));
 
             while let Some((des, src, sig)) = sender.pop_front() {
-                if des == pre_rx && sig
-                && let Some(cycle_len) = feeders.get_mut(&src)
-                && *cycle_len == 0
+                if des == pre_rx
+                    && sig
+                    && let Some(cycle_len) = feeders.get_mut(&src)
+                    && *cycle_len == 0
                 {
                     *cycle_len = round;
                 }

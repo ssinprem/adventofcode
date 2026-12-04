@@ -8,7 +8,6 @@ pub fn process(
     relative_base: &mut isize,
     input: &[i128],
 ) -> Option<Vec<isize>> {
-
     let mut output = vec![];
     let mut i = 0;
     let size = input.len();
@@ -121,7 +120,7 @@ pub fn process(
             *pc += 2;
         } else if inst % 100 == 99 {
             if !output.is_empty() {
-                return Some(output)
+                return Some(output);
             } else {
                 return None;
             }
@@ -179,7 +178,7 @@ pub mod part2 {
             N,
             E,
             W,
-            S
+            S,
         }
 
         #[derive(Default, PartialEq, Clone, Copy)]
@@ -197,62 +196,66 @@ pub mod part2 {
             .collect::<String>();
         let mut grid = grid::Grid::new(0, 0);
 
-        let mut drone = (0,0,Dir::N);
+        let mut drone = (0, 0, Dir::N);
 
         map.lines()
             .filter(|line| !line.is_empty())
             .enumerate()
-            .for_each(|(y,line)| {
-                grid.push_row(line.chars().enumerate().map(|(x,char)| 
-                    match char {
-                        '^' => {
-                            drone = (x,y,Dir::N);
-                            Cell::Drone(Dir::N)
-                        },
-                        'v' => {
-                            drone = (x,y,Dir::S);
-                            Cell::Drone(Dir::S)
-                        },
-                        '<' => {
-                            drone = (x,y,Dir::W);
-                            Cell::Drone(Dir::W)
-                        },
-                        '>' => {
-                            drone = (x,y,Dir::E);
-                            Cell::Drone(Dir::E)
-                        },
-                        '#' => Cell::Path,
-                        _ => Cell::Space
-                    }).collect()
+            .for_each(|(y, line)| {
+                grid.push_row(
+                    line.chars()
+                        .enumerate()
+                        .map(|(x, char)| match char {
+                            '^' => {
+                                drone = (x, y, Dir::N);
+                                Cell::Drone(Dir::N)
+                            }
+                            'v' => {
+                                drone = (x, y, Dir::S);
+                                Cell::Drone(Dir::S)
+                            }
+                            '<' => {
+                                drone = (x, y, Dir::W);
+                                Cell::Drone(Dir::W)
+                            }
+                            '>' => {
+                                drone = (x, y, Dir::E);
+                                Cell::Drone(Dir::E)
+                            }
+                            '#' => Cell::Path,
+                            _ => Cell::Space,
+                        })
+                        .collect(),
                 )
             });
 
         let mut path = "".to_string();
         loop {
             let next_pos = match drone.2 {
-                Dir::N => (drone.0 as isize, drone.1  as isize- 1),
+                Dir::N => (drone.0 as isize, drone.1 as isize - 1),
                 Dir::E => (drone.0 as isize + 1, drone.1 as isize),
                 Dir::W => (drone.0 as isize - 1, drone.1 as isize),
                 Dir::S => (drone.0 as isize, drone.1 as isize + 1),
             };
 
-            if next_pos.0 >= 0 && next_pos.1 >= 0
-            && let Some(next_path) = grid.get(next_pos.1, next_pos.0)
-            && next_path == &Cell::Path
+            if next_pos.0 >= 0
+                && next_pos.1 >= 0
+                && let Some(next_path) = grid.get(next_pos.1, next_pos.0)
+                && next_path == &Cell::Path
             {
                 path += "S";
                 drone = (next_pos.0 as usize, next_pos.1 as usize, drone.2);
-            } else if let Some(turn) = ["L","R"].iter().find(|t| {
+            } else if let Some(turn) = ["L", "R"].iter().find(|t| {
                 let candidate = match (**t, drone.2) {
-                    ("L", Dir::N) => (drone.0 as isize -1, drone.1 as isize , Dir::W),
-                    ("L", Dir::E) => (drone.0 as isize , drone.1 as isize -1, Dir::N),
-                    ("L", Dir::W) => (drone.0 as isize , drone.1 as isize +1, Dir::S),
-                    ("L", Dir::S) => (drone.0 as isize +1, drone.1 as isize , Dir::E),
-                    ("R", Dir::N) => (drone.0 as isize +1, drone.1 as isize , Dir::E),
-                    ("R", Dir::E) => (drone.0 as isize , drone.1 as isize +1, Dir::S),
-                    ("R", Dir::W) => (drone.0 as isize , drone.1 as isize -1, Dir::N),
-                    ("R", Dir::S) => (drone.0 as isize -1, drone.1 as isize , Dir::W),
-                    _ => unreachable!()
+                    ("L", Dir::N) => (drone.0 as isize - 1, drone.1 as isize, Dir::W),
+                    ("L", Dir::E) => (drone.0 as isize, drone.1 as isize - 1, Dir::N),
+                    ("L", Dir::W) => (drone.0 as isize, drone.1 as isize + 1, Dir::S),
+                    ("L", Dir::S) => (drone.0 as isize + 1, drone.1 as isize, Dir::E),
+                    ("R", Dir::N) => (drone.0 as isize + 1, drone.1 as isize, Dir::E),
+                    ("R", Dir::E) => (drone.0 as isize, drone.1 as isize + 1, Dir::S),
+                    ("R", Dir::W) => (drone.0 as isize, drone.1 as isize - 1, Dir::N),
+                    ("R", Dir::S) => (drone.0 as isize - 1, drone.1 as isize, Dir::W),
+                    _ => unreachable!(),
                 };
                 if candidate.0 < 0 || candidate.1 < 0 {
                     return false;
@@ -260,7 +263,7 @@ pub mod part2 {
                 Some(&Cell::Path) == grid.get(candidate.1, candidate.0)
             }) {
                 path += turn;
-                drone.2 = match (*turn,drone.2) {
+                drone.2 = match (*turn, drone.2) {
                     ("L", Dir::N) => Dir::W,
                     ("L", Dir::E) => Dir::N,
                     ("L", Dir::W) => Dir::S,
@@ -269,25 +272,27 @@ pub mod part2 {
                     ("R", Dir::E) => Dir::S,
                     ("R", Dir::W) => Dir::N,
                     ("R", Dir::S) => Dir::W,
-                    _ => unreachable!()
+                    _ => unreachable!(),
                 };
             } else {
                 break;
             }
         }
 
-        path.chars().collect::<Vec<char>>().chunk_by(|a,b| a==b)
-        .map(|str| {
-            if str.len() > 1 {
-                format!("{}",str.len())
-            } else {
-                format!("{}",str[0])
-            }
-        }).collect::<String>()
+        path.chars()
+            .collect::<Vec<char>>()
+            .chunk_by(|a, b| a == b)
+            .map(|str| {
+                if str.len() > 1 {
+                    format!("{}", str.len())
+                } else {
+                    format!("{}", str[0])
+                }
+            })
+            .collect::<String>()
     }
 
     pub fn solve(file: String) -> u64 {
-
         let path = find_path_seq(file.to_string());
         println!("{path}");
 
@@ -296,15 +301,19 @@ pub mod part2 {
         let mut pc = 0;
         let mut relative = 0;
 
-        let input = 
-        [
+        let input = [
             "A,A,B,C,C,A,C,B,C,B\n",
             "L,4,L,4,L,6,R,10,L,6\n",
             "L,12,L,6,R,10,L,6\n",
             "R,8,R,10,L,6\n",
-            "n\n"
-        ].concat().as_str().chars().map(|c| c as i128).collect::<Vec<i128>>();
-        
+            "n\n",
+        ]
+        .concat()
+        .as_str()
+        .chars()
+        .map(|c| c as i128)
+        .collect::<Vec<i128>>();
+
         // L4L4L6R10L6
         // L4L4L6R10L6
         // L12L6R10L6
@@ -314,10 +323,13 @@ pub mod part2 {
         // R8R10L6
         // L12L6R10L6
         // R8R10L6
-        // L12L6R10L6 
+        // L12L6R10L6
 
         if let Some(output) = process(&mut memory, &mut pc, &mut relative, &input) {
-            println!("{}", output.iter().map(|n| *n as u8 as char).collect::<String>());
+            println!(
+                "{}",
+                output.iter().map(|n| *n as u8 as char).collect::<String>()
+            );
             return *output.last().unwrap() as u64;
         }
         0

@@ -9,16 +9,17 @@ pub fn get_array(string: &str) -> Vec<Vec<char>> {
     let size = get_size(string);
     let mut array = vec![vec![' '; size]; size];
     for (i, c) in vec.iter().enumerate() {
-        array[i/size][i%size] = *c;
+        array[i / size][i % size] = *c;
     }
 
     array
 }
 
 pub fn array_to_string(array: &[Vec<char>]) -> String {
-    array.iter().map(|line| {
-        line.iter().collect::<String>()
-    }).collect::<String>()
+    array
+        .iter()
+        .map(|line| line.iter().collect::<String>())
+        .collect::<String>()
 }
 
 pub fn flip_x(string: &str) -> String {
@@ -27,7 +28,7 @@ pub fn flip_x(string: &str) -> String {
     let size = get_size(string);
     for y in 0..size {
         for x in 0..size {
-            new_array[y][x] = array[y][size-1-x];
+            new_array[y][x] = array[y][size - 1 - x];
         }
     }
     array_to_string(&new_array)
@@ -39,7 +40,7 @@ pub fn flip_y(string: &str) -> String {
     let size = get_size(string);
     for y in 0..size {
         for x in 0..size {
-            new_array[y][x] = array[size-1-y][x];
+            new_array[y][x] = array[size - 1 - y][x];
         }
     }
     array_to_string(&new_array)
@@ -63,7 +64,7 @@ pub fn flip_a(string: &str) -> String {
     let size = get_size(string);
     for y in 0..size {
         for x in 0..size {
-            new_array[y][x] = array[size-1-x][size-1-y];
+            new_array[y][x] = array[size - 1 - x][size - 1 - y];
         }
     }
     array_to_string(&new_array)
@@ -75,7 +76,7 @@ pub fn rotate_r(string: &str) -> String {
     let size = get_size(string);
     for y in 0..size {
         for x in 0..size {
-            new_array[y][x] = array[x][size-1-y];
+            new_array[y][x] = array[x][size - 1 - y];
         }
     }
     array_to_string(&new_array)
@@ -87,7 +88,7 @@ pub fn rotate_l(string: &str) -> String {
     let size = get_size(string);
     for y in 0..size {
         for x in 0..size {
-            new_array[y][x] = array[size-1-x][y];
+            new_array[y][x] = array[size - 1 - x][y];
         }
     }
     array_to_string(&new_array)
@@ -99,7 +100,7 @@ pub fn rotate_h(string: &str) -> String {
     let size = get_size(string);
     for y in 0..size {
         for x in 0..size {
-            new_array[y][x] = array[size-1-y][size-1-x];
+            new_array[y][x] = array[size - 1 - y][size - 1 - x];
         }
     }
     array_to_string(&new_array)
@@ -118,7 +119,7 @@ pub fn string_split(string: &str) -> Vec<String> {
     };
 
     let num_blocks = size / b;
-    
+
     for br in 0..num_blocks {
         for bc in 0..num_blocks {
             let mut block = String::new();
@@ -147,7 +148,7 @@ pub fn string_join(vec: Vec<String>) -> String {
             for bc in 0..num_blocks_per_side {
                 let block_idx = br * num_blocks_per_side + bc;
                 let block = &vec[block_idx];
-                
+
                 let start = i * new_b;
                 let end = start + new_b;
                 result.push_str(&block[start..end]);
@@ -162,8 +163,16 @@ pub fn parse(file: String) -> HashMap<String, String> {
     let mut rule = HashMap::new();
     file.lines().for_each(|line| {
         let (key, val) = line.split_once("=>").unwrap();
-        let key = key.to_string().chars().filter(|c| matches!(c, '.'|'#')).collect::<String>();
-        let val = val.to_string().chars().filter(|c| matches!(c, '.'|'#')).collect::<String>();
+        let key = key
+            .to_string()
+            .chars()
+            .filter(|c| matches!(c, '.' | '#'))
+            .collect::<String>();
+        let val = val
+            .to_string()
+            .chars()
+            .filter(|c| matches!(c, '.' | '#'))
+            .collect::<String>();
 
         rule.insert(key.to_string(), val.to_string());
         rule.insert(flip_x(&key), val.to_string());
@@ -187,14 +196,15 @@ pub mod part1 {
         for _ in 0..iteration {
             let mut group = string_split(&list);
 
-            group = group.iter().map(|string| {
-                rule.get(string).unwrap().to_string()
-            }).collect::<Vec<_>>();
+            group = group
+                .iter()
+                .map(|string| rule.get(string).unwrap().to_string())
+                .collect::<Vec<_>>();
 
             list = string_join(group);
         }
 
-        list.chars().filter(|c| c==&'#').count()
+        list.chars().filter(|c| c == &'#').count()
     }
 }
 

@@ -1,15 +1,16 @@
 use aoc_2015_07::*;
 
 #[test]
-fn example(){
-  let circuit = "123 -> x
+fn example() {
+    let circuit = "123 -> x
 456 -> y
 x AND y -> d
 x OR y -> e
 x LSHIFT 2 -> f
 y RSHIFT 2 -> g
 NOT x -> h
-NOT y -> i".to_string();
+NOT y -> i"
+        .to_string();
 
     let hm = part1::solve(circuit);
     assert_eq!(hm.get(&"x".to_string()), Some(&123_u16));
@@ -21,4 +22,3 @@ NOT y -> i".to_string();
     assert_eq!(hm.get(&"h".to_string()), Some(&65412_u16));
     assert_eq!(hm.get(&"i".to_string()), Some(&65079_u16));
 }
-

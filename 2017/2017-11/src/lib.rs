@@ -6,7 +6,7 @@ pub fn cal_steps(pos: (i32, i32)) -> u32 {
     (dianog + nondinog) as u32
 }
 
-pub fn steping(file: String) -> Vec<(i32,i32)> {
+pub fn steping(file: String) -> Vec<(i32, i32)> {
     let mut pos = (0, 0);
     let mut history = Vec::new();
     file.split(",").for_each(|dir| {
@@ -24,7 +24,7 @@ pub fn steping(file: String) -> Vec<(i32,i32)> {
     history
 }
 pub mod part1 {
-    use super::{steping, cal_steps};
+    use super::{cal_steps, steping};
 
     pub fn solve(file: String) -> u32 {
         let history = steping(file);
@@ -33,12 +33,10 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    use super::{steping, cal_steps};
+    use super::{cal_steps, steping};
 
     pub fn solve(file: String) -> u32 {
         let history = steping(file);
-        history.iter().map(|pos| {
-            cal_steps(*pos)
-        }).max().unwrap()
+        history.iter().map(|pos| cal_steps(*pos)).max().unwrap()
     }
 }

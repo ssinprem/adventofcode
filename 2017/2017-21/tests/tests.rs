@@ -5,7 +5,8 @@ use std::fs::read_to_string;
 #[test]
 fn example() -> Result<(), Box<dyn Error>> {
     let file = "../.# => ##./#../...
-.#./..#/### => #..#/..../..../#..#".to_string();
+.#./..#/### => #..#/..../..../#..#"
+        .to_string();
     let initial = "###..#.#.".to_string();
     assert_eq!(part1::solve(file.to_string(), initial.to_string(), 0), 5);
     assert_eq!(part1::solve(file.to_string(), initial.to_string(), 1), 4);
@@ -30,13 +31,17 @@ fn first() -> Result<(), Box<dyn Error>> {
 
     let mut vrule = rule.iter().collect::<Vec<_>>();
 
-    vrule.sort_by_key(|(k,v)|
-        format!("{} {:03} {}", k.len(), k.chars().filter(|c| c==&'#' ).count(),v.to_string())
-    );
+    vrule.sort_by_key(|(k, v)| {
+        format!(
+            "{} {:03} {}",
+            k.len(),
+            k.chars().filter(|c| c == &'#').count(),
+            v.to_string()
+        )
+    });
     for r in vrule {
         println!("{} => {}", r.0, r.1);
     }
-
 
     let string = ".#...####".to_string();
     let a = string.to_string();
@@ -59,23 +64,47 @@ fn first() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn test_split() {
-    
-    println!("{:?}", string_split(
-        &(0..4).map(|i| ('a' as u8 + i) as char).collect::<String>().to_string()
-    ));
-    println!("{:?}", string_split(
-        &(0..9).map(|i| ('a' as u8 + i) as char).collect::<String>().to_string()
-    ));
-    println!("{:?}", string_split(
-        &(0..16).map(|i| ('a' as u8 + i) as char).collect::<String>().to_string()
-    ));
-    println!("{:?}", string_split(
-        &(0..26).map(|i| ('a' as u8 + i) as char)
-        .chain((0..10).map(|i| ('A' as u8 + i) as char))
-        .collect::<String>().to_string()
-    ));
-    
-    let vec = vec!["abgh", "cdij", "efkl", "mnst", "opuv", "qrwx", "yzEF", "ABGH", "CDIJ"];
+    println!(
+        "{:?}",
+        string_split(
+            &(0..4)
+                .map(|i| ('a' as u8 + i) as char)
+                .collect::<String>()
+                .to_string()
+        )
+    );
+    println!(
+        "{:?}",
+        string_split(
+            &(0..9)
+                .map(|i| ('a' as u8 + i) as char)
+                .collect::<String>()
+                .to_string()
+        )
+    );
+    println!(
+        "{:?}",
+        string_split(
+            &(0..16)
+                .map(|i| ('a' as u8 + i) as char)
+                .collect::<String>()
+                .to_string()
+        )
+    );
+    println!(
+        "{:?}",
+        string_split(
+            &(0..26)
+                .map(|i| ('a' as u8 + i) as char)
+                .chain((0..10).map(|i| ('A' as u8 + i) as char))
+                .collect::<String>()
+                .to_string()
+        )
+    );
+
+    let vec = vec![
+        "abgh", "cdij", "efkl", "mnst", "opuv", "qrwx", "yzEF", "ABGH", "CDIJ",
+    ];
     let vec = vec.iter().map(|str| str.to_string()).collect::<Vec<_>>();
     println!("{}", string_join(vec));
 }

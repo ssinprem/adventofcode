@@ -1,13 +1,15 @@
 use std::range::RangeInclusive;
 
 pub fn parse(file: String) -> Vec<RangeInclusive<u32>> {
-    file.lines().map(|line| {
-        let (start,end) = line.split_once("-").unwrap();
-        let start = start.parse::<u32>().expect("cannot parse");
-        let end = end.parse::<u32>().expect("cannot parse");
+    file.lines()
+        .map(|line| {
+            let (start, end) = line.split_once("-").unwrap();
+            let start = start.parse::<u32>().expect("cannot parse");
+            let end = end.parse::<u32>().expect("cannot parse");
 
-        RangeInclusive::<u32>::from(start..=end)
-    }).collect()
+            RangeInclusive::<u32>::from(start..=end)
+        })
+        .collect()
 }
 pub mod part1 {
     use crate::parse;
@@ -22,8 +24,8 @@ pub mod part1 {
             if last > max {
                 return None;
             }
-            if last+1 < rule2.start {
-                return Some( rule1.last + 1 );
+            if last + 1 < rule2.start {
+                return Some(rule1.last + 1);
             }
             last = rule1.last.max(rule2.last);
         }
@@ -45,13 +47,13 @@ pub mod part2 {
             if last >= max {
                 break;
             }
-            if last+1 < rule2.start {
+            if last + 1 < rule2.start {
                 count += rule2.start - last - 1;
             }
             last = last.max(rule1.last.max(rule2.last));
         }
         if last < max {
-            count += max-last;
+            count += max - last;
         }
         count
     }

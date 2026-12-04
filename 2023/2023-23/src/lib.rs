@@ -94,8 +94,8 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    use std::collections::{HashMap, HashSet};
     use super::*;
+    use std::collections::{HashMap, HashSet};
 
     pub fn solve(file: String) -> u64 {
         let (maps, start, end) = parse(file);
@@ -112,7 +112,10 @@ pub mod part2 {
                     for (dr, dc) in [(-1, 0), (1, 0), (0, -1), (0, 1)] {
                         let nr = r as isize + dr;
                         let nc = c as isize + dc;
-                        if nr >= 0 && nr < rows as isize && nc >= 0 && nc < cols as isize
+                        if nr >= 0
+                            && nr < rows as isize
+                            && nc >= 0
+                            && nc < cols as isize
                             && let Some(&n_ch) = maps.get(nr as usize, nc as usize)
                             && n_ch != '#'
                         {
@@ -126,11 +129,8 @@ pub mod part2 {
             }
         }
 
-        let node_indices: HashMap<(usize, usize), usize> = nodes
-            .iter()
-            .enumerate()
-            .map(|(i, &p)| (p, i))
-            .collect();
+        let node_indices: HashMap<(usize, usize), usize> =
+            nodes.iter().enumerate().map(|(i, &p)| (p, i)).collect();
 
         let mut adj = vec![vec![]; nodes.len()];
 
@@ -152,7 +152,8 @@ pub mod part2 {
                     if nr >= 0 && nr < rows as isize && nc >= 0 && nc < cols as isize {
                         let next_p = (nr as usize, nc as usize);
                         if let Some(&n_ch) = maps.get(next_p.0, next_p.1)
-                            && n_ch != '#' && !visited.contains(&next_p)
+                            && n_ch != '#'
+                            && !visited.contains(&next_p)
                         {
                             visited.insert(next_p);
                             stack.push((next_p, dist + 1));
@@ -174,8 +175,9 @@ pub mod part2 {
 
             let mut max_dist = None;
             for &(next_node, dist) in &adj[node] {
-                if (visited & (1 << next_node)) == 0 
-                    && let Some(sub_dist) = dfs(next_node, end_node, visited | (1 << next_node), adj) 
+                if (visited & (1 << next_node)) == 0
+                    && let Some(sub_dist) =
+                        dfs(next_node, end_node, visited | (1 << next_node), adj)
                 {
                     let total = dist + sub_dist;
                     max_dist = Some(max_dist.map_or(total, |m: u64| m.max(total)));

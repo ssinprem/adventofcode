@@ -21,7 +21,7 @@ pub fn _display(map: &Grid<bool>, horz: usize, vert: usize) {
     println!();
     print!("   ");
     for col in 0..cols {
-        print!("{}",(col+1)%10);
+        print!("{}", (col + 1) % 10);
     }
     println!();
     print!("   ");
@@ -36,7 +36,7 @@ pub fn _display(map: &Grid<bool>, horz: usize, vert: usize) {
     }
     println!();
     for row in 0..rows {
-        print!("{:<2}",row+1);
+        print!("{:<2}", row + 1);
         if horz != 0 && row + 1 == horz {
             print!("v");
         } else if horz != 0 && row + 1 == horz + 1 {
@@ -81,8 +81,16 @@ pub fn is_mirror(map: &Grid<bool>, vert: bool, fix: usize) -> Option<usize> {
         let mut j = 0;
         let mut count = 0;
         loop {
-            let seta =  if vert { map.iter_col(i - j) } else { map.iter_row(i - j) };
-            let setb =  if vert { map.iter_col(i + 1 + j) } else { map.iter_row(i + 1 + j) };
+            let seta = if vert {
+                map.iter_col(i - j)
+            } else {
+                map.iter_row(i - j)
+            };
+            let setb = if vert {
+                map.iter_col(i + 1 + j)
+            } else {
+                map.iter_row(i + 1 + j)
+            };
             count += seta.zip(setb).filter(|(a, b)| a != b).count();
             j += 1;
             if i < j || i + 1 + j > max - 1 {

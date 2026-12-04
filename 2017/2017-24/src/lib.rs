@@ -40,9 +40,7 @@ pub mod part1 {
         }
 
         done.iter()
-            .map(|list| {
-                list.iter().map(|(a, b)| *a + *b).sum()
-            })
+            .map(|list| list.iter().map(|(a, b)| *a + *b).sum())
             .max()
             .unwrap()
     }
@@ -78,9 +76,7 @@ pub mod part2 {
 
         done.iter()
             .filter(|list| list.len() == max_lenght)
-            .map(|list| {
-                list.iter().map(|(a, b)| *a + *b).sum()
-            })
+            .map(|list| list.iter().map(|(a, b)| *a + *b).sum())
             .max()
             .unwrap()
     }

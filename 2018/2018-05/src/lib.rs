@@ -50,13 +50,12 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    use rayon::prelude::*;
     use crate::process;
+    use rayon::prelude::*;
 
     pub fn solve(file: String) -> usize {
         let a2z = ('a'..='z').collect::<Vec<char>>();
-        a2z
-            .par_iter()
+        a2z.par_iter()
             .map(|remove| {
                 let remove_upper = remove.to_ascii_uppercase();
                 let temp = file

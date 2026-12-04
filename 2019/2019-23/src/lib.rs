@@ -160,7 +160,7 @@ pub mod part1 {
                 };
                 let output = process(&mut mems[id], &mut pcs[id], &mut bases[id], &input);
                 if let Some(packets) = output
-                    && ! packets.is_empty()
+                    && !packets.is_empty()
                 {
                     for pack in packets.chunks(3) {
                         if pack[0] == 255 {
@@ -197,11 +197,13 @@ pub mod part2 {
             packages.insert(i, vec![i as i128]);
         }
 
-        let mut last_y  = None;
+        let mut last_y = None;
         let mut nat_packet: Option<(i128, i128)> = None;
         let mut loop_id = 0;
         loop {
-            let (id, input) = if let Some((id,pack)) = packages.iter_mut().find(|(_id,packets)| ! packets.is_empty())
+            let (id, input) = if let Some((id, pack)) = packages
+                .iter_mut()
+                .find(|(_id, packets)| !packets.is_empty())
             {
                 loop_id = 0;
                 let pack = if pack.len() > 2 {
@@ -213,10 +215,12 @@ pub mod part2 {
                     last_y = Some(pack[1]);
                 }
                 (*id, pack)
-            } else if loop_id == 50 && let Some(pack) = nat_packet {
+            } else if loop_id == 50
+                && let Some(pack) = nat_packet
+            {
                 if Some(pack.1) == last_y {
                     return pack.1;
-                }                
+                }
                 last_y = Some(pack.1);
 
                 (0, vec![pack.0, pack.1])
@@ -227,11 +231,11 @@ pub mod part2 {
 
             let output = process(&mut mems[id], &mut pcs[id], &mut bases[id], &input);
             if let Some(packets) = output
-                && ! packets.is_empty()
+                && !packets.is_empty()
             {
                 for pack in packets.chunks(3) {
                     if pack[0] == 255 {
-                        nat_packet = Some((pack[1],pack[2]));
+                        nat_packet = Some((pack[1], pack[2]));
                         continue;
                     }
 

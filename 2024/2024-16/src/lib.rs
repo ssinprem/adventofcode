@@ -110,8 +110,7 @@ fn cal_score(
 
         // Action 1: Move forward
         let next_pos = (pos.0 + dir.0, pos.1 + dir.1);
-        if map.get(next_pos.1, next_pos.0) != Some(&Cell::Wall)
-        {
+        if map.get(next_pos.1, next_pos.0) != Some(&Cell::Wall) {
             let next_state = (next_pos, dir);
             let new_score = score + 1;
             let current_best = *dists.get(&next_state).unwrap_or(&u64::MAX);
@@ -156,7 +155,7 @@ pub mod part1 {
         let end_pos = (end_idx % cols, end_idx / cols);
 
         let (dists, _) = cal_score(&map, start_pos);
-        
+
         // The answer is the minimum score to reach the end position in any of the 4 directions
         [(-1, 0), (0, -1), (1, 0), (0, 1)]
             .iter()

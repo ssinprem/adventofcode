@@ -37,7 +37,8 @@ fn count_arrangements(
                 if cfg_idx + group_len == cfg.len() {
                     res += count_arrangements(cfg, nums, cfg_idx + group_len, nums_idx + 1, memo);
                 } else if cfg[cfg_idx + group_len] != '#' {
-                    res += count_arrangements(cfg, nums, cfg_idx + group_len + 1, nums_idx + 1, memo);
+                    res +=
+                        count_arrangements(cfg, nums, cfg_idx + group_len + 1, nums_idx + 1, memo);
                 }
             }
         }
@@ -85,7 +86,8 @@ pub mod part2 {
                 } else {
                     let (record, list) = line.split_once(" ").unwrap();
                     let record = [record; 5].join("?");
-                    let list = [list; 5].join(",")
+                    let list = [list; 5]
+                        .join(",")
                         .split(",")
                         .map(|str| str.parse::<usize>().unwrap())
                         .collect();

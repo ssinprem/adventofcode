@@ -75,7 +75,7 @@ pub mod part1 {
                 cmd => {
                     println!("ERROR => '{cmd}'");
                     unreachable!();
-                },
+                }
             }
         }
 
@@ -96,12 +96,12 @@ pub mod part2 {
     }
 
     pub fn solve(_file: String) -> i64 {
-        let x = 79; 
+        let x = 79;
         let b_start = x * 100 + 100_000;
         let c_end = b_start + 17_000;
-        
+
         let mut h = 0;
-        
+
         // วนลูป b ตั้งแต่ b_start ถึง c_end โดยเพิ่มทีละ 17
         for b in (b_start..=c_end).step_by(17) {
             if is_composite(b) {

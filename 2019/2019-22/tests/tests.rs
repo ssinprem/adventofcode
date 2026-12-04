@@ -50,8 +50,7 @@ cut -1",
 );
 
 #[test]
-fn test_part2_on_part1_answer()
-{
+fn test_part2_on_part1_answer() {
     let file = read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/input.txt")).unwrap();
     assert_eq!(part2::solve(file, 10007, 1, 2558), 2019)
 }

@@ -1,5 +1,5 @@
-use utility::test_case_n;
 use aoc_2024_15::*;
+use utility::test_case_n;
 
 test_case_n!(smaller_example,"
 ########

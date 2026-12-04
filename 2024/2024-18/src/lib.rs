@@ -122,13 +122,22 @@ pub mod part2 {
             let size = (size.0 as isize, size.1 as isize);
             let (dist, _) = dijkstra(&map, (0, 0));
             if let Some(score) = dist.get(&(size.0 - 1, size.1 - 1)) {
-                println!("{nlimit} {score} {}",
-                    file.clone().lines().filter(|line| !line.is_empty())
-                    .nth(nlimit).unwrap()
+                println!(
+                    "{nlimit} {score} {}",
+                    file.clone()
+                        .lines()
+                        .filter(|line| !line.is_empty())
+                        .nth(nlimit)
+                        .unwrap()
                 );
             } else {
-                let blocker = file.clone().lines().filter(|line| !line.is_empty())
-                        .nth(nlimit-1).unwrap().to_string();
+                let blocker = file
+                    .clone()
+                    .lines()
+                    .filter(|line| !line.is_empty())
+                    .nth(nlimit - 1)
+                    .unwrap()
+                    .to_string();
                 _print_map(&map, &[]);
                 return blocker;
             }

@@ -1,8 +1,8 @@
-pub fn position_order (row: u64,col: u64) -> u64 {
+pub fn position_order(row: u64, col: u64) -> u64 {
     let mut r = 1;
     let mut c = 1;
     let mut max = 1;
-    
+
     for i in 0.. {
         if r == row && c == col {
             return i;

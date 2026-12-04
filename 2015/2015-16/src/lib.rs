@@ -31,8 +31,8 @@ pub fn parse(file: String) -> HashMap<u32, HashMap<String, u32>> {
 }
 
 pub mod part1 {
-    use std::collections::HashMap;
     use crate::parse;
+    use std::collections::HashMap;
 
     pub fn solve(file: String) -> u64 {
         let mut invident = HashMap::new();
@@ -61,8 +61,8 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    use std::collections::HashMap;
     use crate::parse;
+    use std::collections::HashMap;
 
     pub fn solve(file: String) -> u64 {
         let mut invident = HashMap::new();
@@ -83,18 +83,17 @@ pub mod part2 {
         let aunt = aunts
             .into_iter()
             .find(|(_no, hm)| {
-                hm.iter()
-                    .all(|(k, v)| {
-                        let range = invident.get(k.as_str()).unwrap();
-                        let (sign,num) = range.split_at(1);
-                        let num = num.parse::<u32>().unwrap();
-                        match sign {
-                            "=" => *v == num,
-                            "<" => *v < num,
-                            ">" => *v > num,
-                            _ => unreachable!()
-                        }
-                    })
+                hm.iter().all(|(k, v)| {
+                    let range = invident.get(k.as_str()).unwrap();
+                    let (sign, num) = range.split_at(1);
+                    let num = num.parse::<u32>().unwrap();
+                    match sign {
+                        "=" => *v == num,
+                        "<" => *v < num,
+                        ">" => *v > num,
+                        _ => unreachable!(),
+                    }
+                })
             })
             .expect("cannot find");
         aunt.0 as u64

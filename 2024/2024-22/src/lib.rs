@@ -57,16 +57,14 @@ pub mod part2 {
     }
 
     pub fn get_changes(prices: &[u64]) -> Vec<i64> {
-        prices.windows(2)
-            .map(|pair| {
-                pair[1] as i64 - pair[0] as i64
-            }).collect()
+        prices
+            .windows(2)
+            .map(|pair| pair[1] as i64 - pair[0] as i64)
+            .collect()
     }
 
     pub fn get_amount(prices: &[u64], changes: &[i64], seq: &[i64]) -> u64 {
-         if let Some(index) = changes.windows(4).position(|window| {
-            window == seq
-        }) {
+        if let Some(index) = changes.windows(4).position(|window| window == seq) {
             // The sequence of 4 changes starts at `index` in the `changes` array.
             // changes[index] = prices[index+1] - prices[index]
             // ...
@@ -79,7 +77,8 @@ pub mod part2 {
     }
 
     pub fn solve(file: String) -> u64 {
-        let secrets: Vec<u64> = file.lines()
+        let secrets: Vec<u64> = file
+            .lines()
             .filter(|line| !line.is_empty())
             .map(|line| line.parse::<u64>().expect("cannot parse digit"))
             .collect();
@@ -93,7 +92,7 @@ pub mod part2 {
             let mut sold_sequences_for_buyer: HashSet<[i64; 4]> = HashSet::new();
 
             for (index, window) in changes.windows(4).enumerate() {
-                if let Ok(sequence) = window.try_into() 
+                if let Ok(sequence) = window.try_into()
                     && sold_sequences_for_buyer.insert(sequence)
                 {
                     let sale_price = prices[index + 4];
@@ -102,7 +101,10 @@ pub mod part2 {
             }
         }
 
-        let max_seq = sequence_totals.iter().max_by_key(|(_seq,value)| *value).unwrap();
+        let max_seq = sequence_totals
+            .iter()
+            .max_by_key(|(_seq, value)| *value)
+            .unwrap();
         println!("{max_seq:?}");
         *max_seq.1
     }

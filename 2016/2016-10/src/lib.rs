@@ -128,7 +128,7 @@ pub mod part1 {
 pub mod part2 {
     use crate::{
         Inst::{Compare, Give},
-        Node::{Robot, Output},
+        Node::{Output, Robot},
         parse,
     };
     use std::collections::{HashMap, VecDeque};
@@ -166,9 +166,9 @@ pub mod part2 {
                         if let Robot(dest_id) = low_dest {
                             robots[dest_id].push(low)
                         } else if let Output(dest_id) = low_dest {
-                            outputs.entry(dest_id)
-                                .and_modify(|output| 
-                                {
+                            outputs
+                                .entry(dest_id)
+                                .and_modify(|output| {
                                     output.push(low);
                                 })
                                 .or_insert(vec![low]);
@@ -176,9 +176,9 @@ pub mod part2 {
                         if let Robot(dest_id) = high_dest {
                             robots[dest_id].push(high)
                         } else if let Output(dest_id) = high_dest {
-                            outputs.entry(dest_id)
-                                .and_modify(|output| 
-                                {
+                            outputs
+                                .entry(dest_id)
+                                .and_modify(|output| {
                                     output.push(high);
                                 })
                                 .or_insert(vec![high]);
@@ -193,8 +193,8 @@ pub mod part2 {
             }
         }
 
-        outputs.get(&0).unwrap().iter().product::<u32>() *
-        outputs.get(&1).unwrap().iter().product::<u32>() *
-        outputs.get(&2).unwrap().iter().product::<u32>()
+        outputs.get(&0).unwrap().iter().product::<u32>()
+            * outputs.get(&1).unwrap().iter().product::<u32>()
+            * outputs.get(&2).unwrap().iter().product::<u32>()
     }
 }

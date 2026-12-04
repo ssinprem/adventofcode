@@ -76,6 +76,6 @@ pub mod part2 {
             history.push(string.to_string());
         }
         let target_round = 1_000_000_000 % history.len();
-        history.get(target_round ).unwrap().to_string()
+        history.get(target_round).unwrap().to_string()
     }
 }

@@ -106,7 +106,7 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    use std::{collections::{HashMap, VecDeque}};
+    use std::collections::{HashMap, VecDeque};
 
     pub fn solve(file: String) -> usize {
         let lines = file
@@ -117,12 +117,12 @@ pub mod part2 {
         let mut buffer = [VecDeque::new(), VecDeque::new()];
         let mut output = [0, 0];
 
-        stack.push_back((0, 0, HashMap::from([("p".to_string(),0)])));
-        stack.push_back((1, 0, HashMap::from([("p".to_string(),1)])));
+        stack.push_back((0, 0, HashMap::from([("p".to_string(), 0)])));
+        stack.push_back((1, 0, HashMap::from([("p".to_string(), 1)])));
 
-        while let Some((id ,mut pc, mut reg)) = stack.pop_front() {
+        while let Some((id, mut pc, mut reg)) = stack.pop_front() {
             let line = lines[pc].to_string();
-            
+
             let split = line
                 .split_whitespace()
                 .map(|str| str.to_string())
@@ -147,7 +147,7 @@ pub mod part2 {
             match split[0].as_str() {
                 "snd" => {
                     if let Some(val1) = val1 {
-                        buffer[1-id].push_back(val1);
+                        buffer[1 - id].push_back(val1);
                         output[id] += 1;
                     }
                     pc += 1;
@@ -189,16 +189,14 @@ pub mod part2 {
                 }
                 "rcv" => {
                     if let Some(last) = buffer[id].pop_front()
-                    && let Some(r) = op1
+                        && let Some(r) = op1
                     {
                         reg.insert(r, last);
                         pc += 1;
                     } else {
                         if stack.iter().all(|(id, spc, _reg)| {
-                            lines[*spc].starts_with("rcv")
-                            && buffer[*id].is_empty()
-                        })
-                        {
+                            lines[*spc].starts_with("rcv") && buffer[*id].is_empty()
+                        }) {
                             break;
                         } else {
                             stack.push_back((id, pc, reg));

@@ -18,19 +18,20 @@ rotate based on position of letter d",
 fn test_part1() {
     let mut string = "abcde".to_string();
     let steps = vec![
-        ("swap position 4 with position 0","ebcda"),
-        ("swap letter d with letter b","edcba"),
-        ("reverse positions 0 through 4","abcde"),
-        ("rotate left 1 step","bcdea"),
-        ("move position 1 to position 4","bdeac"),
-        ("move position 3 to position 0","abdec"),
-        ("rotate based on position of letter b","ecabd"),
-        ("rotate based on position of letter d","decab"),
+        ("swap position 4 with position 0", "ebcda"),
+        ("swap letter d with letter b", "edcba"),
+        ("reverse positions 0 through 4", "abcde"),
+        ("rotate left 1 step", "bcdea"),
+        ("move position 1 to position 4", "bdeac"),
+        ("move position 3 to position 0", "abdec"),
+        ("rotate based on position of letter b", "ecabd"),
+        ("rotate based on position of letter d", "decab"),
     ];
 
-    for (step,result) in steps {
+    for (step, result) in steps {
         string = part1::solve(step.to_string(), string);
-        println!("{step:40} ->   {}  {string} <--> {result} ",
+        println!(
+            "{step:40} ->   {}  {string} <--> {result} ",
             if string == result { "✅" } else { "❌" }
         );
         assert_eq!(string, result);
@@ -41,19 +42,20 @@ fn test_part1() {
 fn test_part2() {
     let mut string = "decab".to_string();
     let steps = vec![
-        ("rotate based on position of letter d","ecabd"),
-        ("rotate based on position of letter b","abdec"),
-        ("move position 3 to position 0","bdeac"),
-        ("move position 1 to position 4","bcdea"),
-        ("rotate left 1 step","abcde"),
-        ("reverse positions 0 through 4","edcba"),
-        ("swap letter d with letter b","ebcda"),
-        ("swap position 4 with position 0","abcde"),
+        ("rotate based on position of letter d", "ecabd"),
+        ("rotate based on position of letter b", "abdec"),
+        ("move position 3 to position 0", "bdeac"),
+        ("move position 1 to position 4", "bcdea"),
+        ("rotate left 1 step", "abcde"),
+        ("reverse positions 0 through 4", "edcba"),
+        ("swap letter d with letter b", "ebcda"),
+        ("swap position 4 with position 0", "abcde"),
     ];
 
-    for (step,result) in steps.into_iter() {
+    for (step, result) in steps.into_iter() {
         string = part2::solve(step.to_string(), string);
-        println!("{step:40} ->   {}  {string} <--> {result} ",
+        println!(
+            "{step:40} ->   {}  {string} <--> {result} ",
             if string == result { "✅" } else { "❌" }
         );
         assert_eq!(string, result);
