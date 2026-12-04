@@ -1,0 +1,13 @@
+use aoc_2026_04::*;
+use utility::test_case_n;
+
+test_case_n!(example,
+"rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???",
+    part1: (part1::solve, 16),
+    part2: (part2::solve, 0)
+);
