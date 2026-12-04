@@ -95,7 +95,7 @@ pub mod part2 {
         false
     }
 
-    pub fn solve(file: String) -> i64 {
+    pub fn solve(_file: String) -> i64 {
         let x = 79; 
         let b_start = x * 100 + 100_000;
         let c_end = b_start + 17_000;

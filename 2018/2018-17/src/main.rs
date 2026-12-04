@@ -20,7 +20,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let part2_result = waters
         .iter()
         .filter(|((_x, y), w)| y >= &miny && y <= &maxy && w == &&Cell::Full)
-        .count()
+        .count();
 
     println!("part1 = {}", part1_result);
     println!("part2 = {}", part2_result);

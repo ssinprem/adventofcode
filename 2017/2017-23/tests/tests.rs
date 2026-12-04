@@ -1,15 +1,12 @@
-use aoc_2017_23::*;
-use utility::test_case_n;
-
 #[test]
 fn optimized() {
-    let mut a = 1;
-    let mut b = 0;
-    let mut c = 0;
-    let mut d = 0;
-    let mut e = 0;
-    let mut f = 0;
-    let mut g = 0;
+    let a = 1;
+    let mut b;
+    let mut c;
+    let mut d;
+    let mut e;
+    let mut f;
+    let mut g;
     let mut h = 0;
 
     b=79;
