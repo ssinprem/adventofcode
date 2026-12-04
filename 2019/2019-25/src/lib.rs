@@ -59,6 +59,36 @@ pub mod part1 {
     use crate::process;
 
     pub fn solve(file: String) -> String {
+/* 
++--------------------------+ +--------------------------+--------------------------+
+| Corridor                 | | Hallway                  | Gift Wrapping Center     |
+|                          | | - semiconductor <NEED>   | - infinite loop [TRAP]   |
++------------+-------------+ +--------------------------+------------+-------------+
+| Passages                 |                            | Hot Chocolate Fountain   |
+|                          |   <----------------------> | - molten lava [TRAP]     |
++------------+-------------+                            +------------+-------------+
+| Crew Quarters            |                                         |
+| - hypercube <NEED>       |                                         |
++------------+-------------+                                         |
+                                                                     |
++------------+-------------+--------------------------+--------------+-----------+--------------------------+                          +--------------------------+
+| Warp Drive Maintenance   | Holodeck                 | Science Lab              | Hull Branch (START)      | <----------------------> | Stable                   |
+| - photons [TRAP]         | - antenna <NEED>         |                          |                          |                          |                          |
++------------+-------------+------------+-------------+--------------------------+------------+-------------+                          +------------+-------------+
+             |                          |                                                     |                                                     |
++------------+-------------+ +---------------------+  +--------------------------+------------+-------------+-----------------------+  +------------+-------------+
+| Navigation               | |  Kitchen            |  | Stick Bay                | Observatory              | Engineering           |  | Storage                  |
+| - escape pod [TRAP]      | | - spool of cat6     |  | - whirled peas           | - mouse <NEED>           | - shell               |  | - giant electromagnet    |
+|                          | |                     |  |                          |                          |                       |  |   [TRAP]                 |
++------------+-------------+ +---------------------+  +--------------------------+--------------------------+-----------------------+  +------------+-------------+
+| Security Checkpoint      |                                                                                                           | Arcade                   |
+|                          |                                                                                                           | - hologram               |
++------------+-------------+                                                                                                           +--------------------------+
+| Pressure-Sensitive Floor |
+| [GOAL]                   |
++--------------------------+
+ */
+
         // from manual play
         //  need to take item follow list and go through security room
         //  - semiconductor
@@ -68,6 +98,9 @@ pub mod part1 {
         process(
             file,
             [
+                "south",
+                "take mouse", // take from Observatory
+                "north",
                 "west",
                 "north",
                 "north",
@@ -80,12 +113,8 @@ pub mod part1 {
                 "take hypercube", // take from Crew Quarters
                 "north",
                 "east",
-                "south",
                 "east",
                 "south",
-                "take mouse", // take from Observatory
-                "north",
-                "west",
                 "west",
                 "take antenna", // take from Holodeck
                 "west",
@@ -102,8 +131,3 @@ pub mod part1 {
     }
 }
 
-pub mod part2 {
-    pub fn solve(_file: String) -> u64 {
-        0
-    }
-}
