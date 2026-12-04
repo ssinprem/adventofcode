@@ -6,5 +6,5 @@ test_case_n!(example,
 1-3 b: cdefg
 2-9 c: ccccccccc",
     part1: (part1::solve, 2),
-    part2: (part2::solve, 0)
+    part2: (part2::solve, 1)
 );
