@@ -1,6 +1,7 @@
-pub fn parse(file: String) -> Vec<u64>
-{
-    file.lines().map(|line| line.parse::<u64>().unwrap()).collect()
+pub fn parse(file: String) -> Vec<u64> {
+    file.lines()
+        .map(|line| line.parse::<u64>().unwrap())
+        .collect()
 }
 
 pub mod part1 {
@@ -10,8 +11,10 @@ pub mod part1 {
     pub fn solve(file: String) -> u64 {
         let list = parse(file);
 
-        if let Some(pair) = list.iter()
-            .combinations(2).find(|pairs| pairs.into_iter().copied().sum::<u64>() == 2020)
+        if let Some(pair) = list
+            .iter()
+            .combinations(2)
+            .find(|pairs| pairs.iter().copied().sum::<u64>() == 2020)
         {
             pair.into_iter().product()
         } else {
@@ -27,8 +30,10 @@ pub mod part2 {
     pub fn solve(file: String) -> u64 {
         let list = parse(file);
 
-        if let Some(set) = list.iter()
-            .combinations(3).find(|set| set.into_iter().copied().sum::<u64>() == 2020)
+        if let Some(set) = list
+            .iter()
+            .combinations(3)
+            .find(|set| set.iter().copied().sum::<u64>() == 2020)
         {
             set.into_iter().product()
         } else {
