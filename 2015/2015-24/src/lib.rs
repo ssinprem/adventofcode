@@ -2,11 +2,7 @@ use itertools::Itertools;
 
 pub fn parse(file: String) -> Vec<u64> {
     file.lines().filter_map(|line| {
-        if let Ok(n) = line.parse::<u64>() {
-            Some(n)
-        } else {
-            None
-        }
+        line.parse::<u64>().ok()
     }).collect()
 }
 

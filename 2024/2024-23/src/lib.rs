@@ -76,7 +76,7 @@ pub mod part2 {
                     // This check is now much faster
                     adj_list
                         .get(&mc)
-                        .map_or(false, |neighbors| neighbors.contains(mc2))
+                        .is_some_and(|neighbors| neighbors.contains(mc2))
                 });
                 if is_compatible {
                     group.push(mc.clone());

@@ -176,10 +176,10 @@ use super::*;
     }
 
     pub fn find_deep(map: &Vec<(String, Logic)>, name: String) -> String {
-        let logic = &map.iter().find(|(nname,_logic)| nname.to_string() == name).unwrap().1;
+        let logic = &map.iter().find(|(nname,_logic)| *nname == name).unwrap().1;
         match logic {
             Logic::AND(op1, op2) => {
-                let mut vec = vec![
+                let mut vec = [
                     find_deep(map, op1.to_string()),
                     find_deep(map, op2.to_string())
                 ];
@@ -187,7 +187,7 @@ use super::*;
                 "(".to_string() + &vec[0] + "&" + &vec[1] + ")"
             }
             Logic::OR(op1, op2) => {
-                let mut vec = vec![
+                let mut vec = [
                     find_deep(map, op1.to_string()),
                     find_deep(map, op2.to_string())
                 ];
@@ -195,7 +195,7 @@ use super::*;
                 "(".to_string() + &vec[0] + "|" + &vec[1] + ")"
             }
             Logic::XOR(op1, op2) => {
-                let mut vec = vec![
+                let mut vec = [
                     find_deep(map, op1.to_string()),
                     find_deep(map, op2.to_string())
                 ];

@@ -32,7 +32,7 @@ pub fn get_pairs_available(grid: &HashMap<(usize, usize),(usize,usize,usize)>, a
 {
     let mut list = Vec::new();
     for pair 
-        in grid.into_iter().permutations(2)
+        in grid.iter().permutations(2)
         {
             let ((x,y),(_, used, _)) = pair.first().unwrap();
             let ((cx,cy),(_, _, avail)) = pair.get(1).unwrap();
@@ -107,9 +107,9 @@ pub mod part2 {
         while let Some((dist, (ex, ey), (gx, gy))) = queue.pop_front() {
             let moves = [
                 (ex.wrapping_sub(1), ey, ex > 0),
-                (ex + 1, ey, ex + 1 <= max_x),
+                (ex + 1, ey, ex < max_x),
                 (ex, ey.wrapping_sub(1), ey > 0),
-                (ex, ey + 1, ey + 1 <= max_y),
+                (ex, ey + 1, ey < max_y),
             ];
 
             for (nex, ney, valid) in moves {

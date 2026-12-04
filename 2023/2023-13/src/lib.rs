@@ -129,11 +129,8 @@ pub mod part2 {
                 if let Some(u) = is_mirror(map, false, 1) {
                     // _display(map, u, 0);
                     u * 100
-                } else if let Some(u) = is_mirror(map, true, 1) {
-                    // _display(map, 0, u);
-                    u
                 } else {
-                    0
+                    is_mirror(map, true, 1).unwrap_or_default()
                 }
             })
             .sum::<usize>() as u64

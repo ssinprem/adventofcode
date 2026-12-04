@@ -14,7 +14,7 @@ pub fn parse(file: String) -> HashMap<usize, usize> {
 pub fn process(slots: &mut HashMap<usize, (usize, bool, usize)>) {
     for (pos, inc, max) in slots.values_mut() {
         if *inc {
-            if *pos < (*max - 1) as usize {
+            if *pos < (*max - 1){
                 *pos += 1;
             } else {
                 *pos -= 1;

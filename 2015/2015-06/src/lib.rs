@@ -77,7 +77,7 @@ pub mod part2 {
         });
 
         grid.iter().map(|row|
-            row.into_iter().copied().sum::<i64>() as u64
+            row.iter().copied().sum::<i64>() as u64
         ).sum::<u64>()
     }
 }

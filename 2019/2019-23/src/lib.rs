@@ -88,7 +88,7 @@ pub fn process(
         } else if inst % 100 == 4 {
             // Output
             *pc += 2;
-            output.push(a_value.into());
+            output.push(a_value);
             // output.push(format!("{a_value}"));
         } else if inst % 100 == 5 {
             // Jump if true

@@ -1,5 +1,3 @@
-use rayon::prelude::*;
-
 pub fn process(file: String) -> String {
     let mut list = file.chars().collect::<Vec<char>>();
 

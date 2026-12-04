@@ -23,7 +23,7 @@ pub mod part1 {
                     let res = right.as_str().to_string();
                     hs.insert(res.to_string());
                     // println!("{line}");
-                    if hm.get(&res).is_some() {
+                    if hm.contains_key(&res) {
                         // none action
                     }
                     else if let Some(cap) = regex_andor.captures(left.as_str())
@@ -115,7 +115,6 @@ pub mod part2 {
         println!("new b {b_val}");
         let b_line = file.lines().find(|line| line.ends_with("-> b")).unwrap();
         let file = file.replace(b_line, format!("{b_val} -> b").as_str());
-        let hm = part1::solve(file.to_string());
-        hm
+        part1::solve(file.to_string())
     }
 }

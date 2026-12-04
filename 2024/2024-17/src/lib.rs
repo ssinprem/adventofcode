@@ -19,9 +19,9 @@ pub fn parse(file: String) -> (Vec<u64>, Vec<usize>) {
     (reg, ops)
 }
 
-pub fn run(reg: &Vec<u64>, ops: &Vec<usize>) -> (Vec<u64>, Vec<u64>) {
+pub fn run(reg: &[u64], ops: &[usize]) -> (Vec<u64>, Vec<u64>) {
     let mut output = Vec::new();
-    let mut reg = reg.clone();
+    let mut reg = reg.to_owned();
     let mut pc = 0;
     while pc < ops.len() {
         let opcode = ops[pc];
@@ -37,7 +37,7 @@ pub fn run(reg: &Vec<u64>, ops: &Vec<usize>) -> (Vec<u64>, Vec<u64>) {
         // println!("PC[{pc:2}] Reg {reg:8?} opcode {opcode} oprand {combo_oprand}, output {output:?}");
         pc += 2;
         match opcode {
-            /*adv*/ 0 => reg[0] = reg[0] / 2_u64.pow(combo_oprand as u32) as u64,
+            /*adv*/ 0 => reg[0] /= 2_u64.pow(combo_oprand as u32) as u64,
             /*bxl*/ 1 => reg[1] ^= literal_operand,
             /*bst*/ 2 => reg[1] = combo_oprand % 8,
             /*jnz*/ 3 => {
@@ -87,8 +87,8 @@ pub mod part2 {
         let mut old_a;
         let mut a = 0;
         loop {
-            let (_, new_output) = run(&vec![a,0,0], &ops);
-            if new_output.iter().map(|&o| o as u64).collect::<Vec<u64>>()
+            let (_, new_output) = run(&[a,0,0], &ops);
+            if new_output.to_vec()
             == 
             ops.iter().map(|&o| o as u64).collect::<Vec<u64>>() {
             
@@ -105,10 +105,9 @@ pub mod part2 {
                 *ops.iter().nth_back(b).unwrap() as u64
             }) {
                 let diff = ops.len() as u64 - x as u64;
-                a = a + (3_u32.pow(diff as u32)+1) as u64 * 15
-                    
+                a += (3_u32.pow(diff as u32)+1) as u64 * 15
             } else {
-                a+=1;
+                a += 1;
             }
             println!("{a} -> {new_output:?}  diff = {}", a as i64 - old_a as i64);
         };

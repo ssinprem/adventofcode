@@ -82,7 +82,7 @@ pub mod part2 {
                 if history.contains(&pos) {
                     return (pos.0.abs() + pos.1.abs()) as u64;
                 }
-                history.push(pos.clone());
+                history.push(pos);
             }
         }
 

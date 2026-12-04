@@ -32,7 +32,7 @@ pub mod part1 {
             let mut left = pwd.to_string();
             let _right = left.split_off(pos);
             char = ((char as u8) + 1) as char;
-            left = left + char.to_string().as_str();
+            left += char.to_string().as_str();
             while left.len() < pwd.len() {
                 left += "a"
             }

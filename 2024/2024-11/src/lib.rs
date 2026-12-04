@@ -56,7 +56,7 @@ pub mod part1 {
             set = process(set.clone());
         });
 
-        set.values().sum::<u64>() as u64
+        set.values().sum::<u64>()
     }
 }
 
@@ -69,6 +69,6 @@ pub mod part2 {
             set = process(set.clone());
         });
 
-        set.values().sum::<u64>() as u64
+        set.values().sum::<u64>()
     }
 }

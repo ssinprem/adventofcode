@@ -26,7 +26,7 @@ pub mod part2 {
             }).iter().sum()
         } else if objects.is_object() {
             if objects.as_object().into_iter().find(| obj | {
-                obj.values().any(|value| value == &"red")
+                obj.values().any(|value| value == "red")
             }).is_some() {
                 0
             } else {

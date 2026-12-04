@@ -99,16 +99,16 @@ pub mod part2 {
 
         let shuffle = |mut pos: u128| -> u128 {
             for order in &orders {
-                pos = match order {
-                    &Order::DealNewStack => card_nums - 1 - pos,
-                    &Order::DealWithInc(k) => pos * (k as u128) % card_nums,
-                    &Order::Cut(k) => {
+                pos = match *order {
+                    Order::DealNewStack => card_nums - 1 - pos,
+                    Order::DealWithInc(k) => pos * (k as u128) % card_nums,
+                    Order::Cut(k) => {
                         let k = if k > 0 {
                             k as u128
                         } else {
                             (card_nums as isize + k) as u128
                         };
-                        (pos + card_nums - k as u128) % card_nums
+                        (pos + card_nums - k) % card_nums
                     }
                 }
             }

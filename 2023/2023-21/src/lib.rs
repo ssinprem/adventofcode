@@ -57,7 +57,7 @@ pub mod part1 {
                 if let Some(is_path) = map.get(new_node.0, new_node.1)
                     && *is_path
                 {
-                    let new_node = (new_node.0 as isize, new_node.1 as isize);
+                    let new_node = (new_node.0, new_node.1);
                     if !new_list.contains(&new_node) {
                         new_list.push(new_node);
                     }

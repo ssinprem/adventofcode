@@ -23,8 +23,8 @@ pub mod part2 {
             curr <= -1
         });
 
-        if position.is_some() {
-            position.unwrap() as u64 + 1
+        if let Some(p) = position {
+            p as u64 + 1
         } else {
             0
         }

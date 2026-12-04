@@ -82,11 +82,11 @@ pub mod part2 {
                         break;
                     }
                 }
-                if first_cell != None {
+                if ! first_cell.is_none(){
                     break;
                 }
             }
-            if first_cell == None {
+            if first_cell.is_none() {
                 break;
             }
 
@@ -95,13 +95,13 @@ pub mod part2 {
 
             while let Some((y,x)) = stack.pop() {
                 [(-1,0),(0,-1),(1,0),(0,1)].iter().for_each(|(dy, dx)| {
-                    let ny = (y + *dy) as isize;
-                    let nx = (x + *dx) as isize;
-                    if let Some(near_cell) = grid.get_mut(ny, nx) {
-                        if near_cell.0 && near_cell.1 == 0 {
-                            near_cell.1 = i;
-                            stack.push((ny,nx));
-                        }
+                    let ny = y + *dy;
+                    let nx = x + *dx;
+                    if let Some(near_cell) = grid.get_mut(ny, nx)
+                    && near_cell.0 && near_cell.1 == 0
+                    {
+                        near_cell.1 = i;
+                        stack.push((ny,nx));
                     }
                 });
             }

@@ -94,9 +94,9 @@ pub mod part2 {
                 group.sort_by_key(|cell| if *dy != 0 { cell.0 } else { cell.1 });
                 count += 1;
                 group.windows(2).for_each(|c| {
-                    if *dy == 0 && c[0].1 + 1 != c[1].1 {
-                        count += 1;
-                    } else if *dx == 0 && c[0].0 + 1 != c[1].0 {
+                    if (*dy == 0 && c[0].1 + 1 != c[1].1)
+                    || (*dx == 0 && c[0].0 + 1 != c[1].0)
+                    {
                         count += 1;
                     }
                 });

@@ -1,13 +1,13 @@
 use std::{collections::HashMap};
 
 pub fn parse(file: String) -> (HashMap<isize,String>, HashMap<String, String>) {
-    let mut lines = file.lines().into_iter();
+    let mut lines = file.lines();
 
     let initial = lines.next().unwrap();
     let (_,initial) = initial.split_once(":").unwrap();
     let initial = initial.trim().to_string();
     let mut initial = initial.chars().enumerate()
-        .into_iter().map(|(index,char)| {
+        .map(|(index,char)| {
             (index as isize, format!("{char}"))
         }).collect::<HashMap<isize, String>>();
     

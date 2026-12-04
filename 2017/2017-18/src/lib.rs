@@ -196,7 +196,7 @@ pub mod part2 {
                     } else {
                         if stack.iter().all(|(id, spc, _reg)| {
                             lines[*spc].starts_with("rcv")
-                            && buffer[*id].len() == 0
+                            && buffer[*id].is_empty()
                         })
                         {
                             break;

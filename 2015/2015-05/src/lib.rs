@@ -47,7 +47,7 @@ pub mod part2 {
         })
         &&
         triples.iter().any(|string| {
-            string.chars().nth(0) == string.chars().nth(2)
+            string.chars().next() == string.chars().nth(2)
         })
     }
 

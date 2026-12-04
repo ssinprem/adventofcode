@@ -231,8 +231,7 @@ pub mod part2 {
 
         println!("{:?}", cheater_list);
         cheater_list
-            .iter()
-            .map(|(_v, c)| *c)
+            .values()
             .sum::<i64>() as u64
     }
 }

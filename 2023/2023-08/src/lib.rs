@@ -68,14 +68,12 @@ pub mod part2 {
 
     pub fn solve(file: String) -> u64 {
         let (steps, nodes) = parse(file);
-        let starts: Vec<String> = nodes
-            .iter()
-            .filter_map(|(node, _next)| {
-                if node.ends_with("A") {
-                    Some(node.to_string())
-                } else {
-                    None
-                }
+        let starts: Vec<String> = nodes.keys().filter_map(|node| {
+            if node.ends_with("A") {
+                Some(node.to_string())
+            } else {
+                None
+            }
             })
             .collect();
         println!("{starts:?}");

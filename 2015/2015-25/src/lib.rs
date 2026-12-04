@@ -16,7 +16,7 @@ pub fn position_order (row: u64,col: u64) -> u64 {
             c += 1;
         }
     }
-    return 0;
+    0
 }
 
 pub mod part1 {

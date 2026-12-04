@@ -218,12 +218,11 @@ pub mod part2 {
             sender.push_back(("broadcaster".to_string(), "button".to_string(), false));
 
             while let Some((des, src, sig)) = sender.pop_front() {
-                if des == pre_rx && sig {
-                    if let Some(cycle_len) = feeders.get_mut(&src) {
-                        if *cycle_len == 0 {
-                            *cycle_len = round;
-                        }
-                    }
+                if des == pre_rx && sig
+                && let Some(cycle_len) = feeders.get_mut(&src)
+                && *cycle_len == 0
+                {
+                    *cycle_len = round;
                 }
 
                 if let Some((typ, nodes, _)) = hm.get(&des) {

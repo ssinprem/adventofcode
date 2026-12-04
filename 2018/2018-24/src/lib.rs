@@ -127,13 +127,13 @@ pub fn parse(file: String) -> Vec<Group> {
     groups
 }
 
-pub fn battle(groups: &mut Vec<Group>) {
+pub fn battle(groups: &mut [Group]) {
     use std::cmp::Reverse;
 
     // target selection  , sort from Effective Power, Initiative
     groups.sort_by_key(|g| (Reverse(g.units * g.atk), Reverse(g.initiative)));
     let mut taken = vec![];
-    for g in groups.clone() {
+    for g in groups.iter().cloned() {
         let mut target = vec![];
         let enemys = groups
             .iter()

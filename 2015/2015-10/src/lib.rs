@@ -6,8 +6,8 @@ pub mod part1 {
         let mut output = "".to_string();
         let mut count = 0;
         let mut keep: Option<char> = None;
-        let mut temp = input.char_indices();
-        while let Some((_id, char)) = temp.next() {
+        let temp = input.char_indices();
+        for (_id, char) in temp {
             if keep.is_none() || keep.unwrap() != char {
                 if count > 0 {
                     output += format!("{count}{}", keep.unwrap()).as_str();
@@ -18,8 +18,8 @@ pub mod part1 {
                 count += 1;
             }
         }
-        if count > 0 && keep.is_some() {
-            output += format!("{count}{}", keep.unwrap()).as_str();
+        if count > 0 && let Some(k) = keep {
+            output += format!("{count}{}", k).as_str();
         }
         output
     }

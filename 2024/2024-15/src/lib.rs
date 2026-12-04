@@ -248,7 +248,7 @@ pub mod part2 {
                 nexts.dedup_by_key(|(y,x)| *y*1000+*x);
                 
                 let items : Vec<_>= nexts.iter().map(|next| {
-                    (next.clone(), map.get(next.1, next.0))
+                    (*next, map.get(next.1, next.0))
                 }).collect();
                 // println!("{nexts:?} {items:?}");
                 

@@ -47,8 +47,6 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    use std::collections::HashMap;
-
     pub fn solve(file: String) -> usize {
         
         let mut pad_x = 0;

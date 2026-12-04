@@ -41,19 +41,18 @@ pub mod part1 {
         while list.len() < 64 {
             let (_string, char3, _) = get_duplicate_num(&mut md5, file.to_string(), &index);
             if !char3.is_empty() 
-            {
-                if ((index+1)..=(index+1001)).any(|i| {
+            && ((index+1)..=(index+1001)).any(|i| {
                     char3.iter().any(|n| {
                         let (_str, _, char5) = get_duplicate_num(&mut md5, file.to_string(), &i);
                         char5.contains(n)
                     })
-                }) {
-                    list.push(index);
-                }
+                })
+            {
+                list.push(index);
             }
             index += 1;
         }
-        *list.last().expect("cannot get last index") as u64
+        *list.last().expect("cannot get last index")
     }   
 }
 
@@ -101,18 +100,17 @@ pub mod part2 {
         while list.len() < 64 {
             let (_string, char3, _) = get_duplicate_num(&mut md5, file.to_string(), &index);
             if !char3.is_empty() 
-            {
-                if ((index+1)..=(index+1001)).any(|i| {
+                && ((index+1)..=(index+1001)).any(|i| {
                     char3.iter().any(|n| {
                         let (_str, _, char5) = get_duplicate_num(&mut md5, file.to_string(), &i);
                         char5.contains(n)
                     })
-                }) {
-                    list.push(index);
-                }
+                })
+            {
+                list.push(index);
             }
             index += 1;
         }
-        *list.last().expect("cannot get last index") as u64
+        *list.last().expect("cannot get last index")
     }
 }

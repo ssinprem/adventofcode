@@ -45,7 +45,7 @@ pub mod part2 {
     use std::collections::HashMap;
 
     pub fn get_value(list: &HashMap<(i32, i32), usize>, pos: (i32,i32)) -> usize {
-        list.into_iter().filter_map(|((x,y), value)| {
+        list.iter().filter_map(|((x,y), value)| {
 
             if pos.0 >= x-1 && pos.0 <= x+1
             && pos.1 >= y-1 && pos.1 <= y+1

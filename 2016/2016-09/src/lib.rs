@@ -54,10 +54,9 @@ pub mod part2 {
                 let (_, target) = string.split_once(")").expect("cannot find ')'");
                 let mut target = target.to_string();
                 let back = target.split_off(size);
-                return front.len() as u64
+                front.len() as u64
                  + decompress_len(target) * times
                  + decompress_len(back)
-                ;
             } else {
                 unreachable!()
             }

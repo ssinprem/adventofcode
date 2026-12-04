@@ -1,6 +1,6 @@
 use grid::Grid;
 
-pub fn parse(file: &String) -> Grid<bool> {
+pub fn parse(file: &str) -> Grid<bool> {
     let mut grid = Grid::new(0, 0);
     file.lines().for_each(|line| {
         grid.push_row(line.chars().map(|c| matches!(c, '#')).collect());

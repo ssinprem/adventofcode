@@ -86,6 +86,7 @@ fn turn_right(dir: (isize, isize)) -> (isize, isize) {
 // Returns:
 // 1. Map of minimum distances to each (position, direction) state
 // 2. Map of previous nodes for each (position, direction) state
+#[allow(clippy::type_complexity)]
 fn cal_score(
     map: &Grid<Cell>,
     start_pos: (isize, isize),
@@ -95,7 +96,7 @@ fn cal_score(
 ) {
     let mut dists = HashMap::new();
     let mut pre_nodes: HashMap<_, HashSet<_>> = HashMap::new();
-    let mut pq: BinaryHeap<(Reverse<u64>, (isize, isize), (isize, isize))> = BinaryHeap::new();
+    let mut pq = BinaryHeap::new();
 
     // Start facing East (1, 0)
     let start_state = (start_pos, (1, 0));

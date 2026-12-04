@@ -54,11 +54,11 @@ pub mod part1 {
         let mut reg = vec![0, 0, 0, 0, 0, 0];
 
         while let Some((opcode, a, b ,c)) = insts.get(reg[ip_reg] as usize) {
-            reg = operate(&reg, opcode, &vec![*a,*b,*c]);
+            reg = operate(&reg, opcode, &[*a,*b,*c]);
             // println!("{opcode:?} {a} {b} {c} => {reg:?}");
             reg[ip_reg] += 1;
         }
-        reg[0].try_into().unwrap()
+        reg[0]
     }
 }
 
@@ -71,7 +71,7 @@ pub mod part2 {
         let mut reg = vec![1, 0, 0, 0, 0, 0];
 
         while let Some((opcode, a, b ,c)) = insts.get(reg[ip_reg] as usize) {
-            reg = operate(&reg, opcode, &vec![*a,*b,*c]);
+            reg = operate(&reg, opcode, &[*a,*b,*c]);
             if reg[ip_reg] == 0 { break;}
             reg[ip_reg] += 1;
         }
@@ -79,7 +79,7 @@ pub mod part2 {
         // reg[0].try_into().unwrap()
         let n = reg[5] as u64;
         (1..=n.isqrt())
-            .filter(|d| n % d == 0)
+            .filter(|d| n.is_multiple_of(*d))
             .map(|d| if d * d == n { d } else { d + n / d})
             .sum()
     }

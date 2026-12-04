@@ -11,9 +11,9 @@ pub fn fuel_power(x: usize, y: usize, serial: usize) -> i32 {
 pub fn generate_grid(serial: usize) -> [[i32; 301]; 301] {
     let mut grid = [[0; 301]; 301];
 
-    for y in 1..=300 {
-        for x in 1..=300 {
-            grid[x][y] = fuel_power(x, y, serial);
+    for (y, row) in grid.iter_mut().enumerate().skip(1) {
+        for (x, cell) in row.iter_mut().enumerate().skip(1) {
+            *cell = fuel_power(x, y, serial);
         }
     }
 

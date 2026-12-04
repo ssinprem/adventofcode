@@ -32,8 +32,8 @@ impl Robot {
     }
 
     pub fn moved(&mut self) {
-        self.pos.0 = self.pos.0 + self.vec.0;
-        self.pos.1 = self.pos.1 + self.vec.1;
+        self.pos.0 += self.vec.0;
+        self.pos.1 += self.vec.1;
         if self.pos.0 < 0 {
             self.pos.0 += self.limit.0;
         }

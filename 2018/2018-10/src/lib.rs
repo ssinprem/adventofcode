@@ -1,4 +1,6 @@
-pub fn parse(file: String) -> Vec<((isize,isize),(isize,isize))> {
+type Pv = ((isize,isize),(isize,isize));
+
+pub fn parse(file: String) -> Vec<Pv> {
     use regex::Regex;
 
     let regex = Regex::new(r"position=<\s*([-0-9]+),\s*([-0-9]+)> velocity=<\s*([-0-9]+),\s*([-0-9]+)>").unwrap();
@@ -20,7 +22,7 @@ pub fn parse(file: String) -> Vec<((isize,isize),(isize,isize))> {
     }).collect()
 }
 
-pub fn get_size(points: &Vec<((isize,isize),(isize,isize))>) -> isize {
+pub fn get_size(points: &[Pv]) -> isize {
     let min_x = points.iter().map(|((x,_),(_,_))| *x).min().unwrap();
     let max_x = points.iter().map(|((x,_),(_,_))| *x).max().unwrap();
     let min_y = points.iter().map(|((_,y),(_,_))| *y).min().unwrap();
@@ -28,7 +30,7 @@ pub fn get_size(points: &Vec<((isize,isize),(isize,isize))>) -> isize {
     (max_x - min_x) * (max_y - min_y)
 }
 
-pub fn _display(points: &Vec<((isize,isize),(isize,isize))>) -> String {
+pub fn _display(points: &[Pv]) -> String {
     let min_x = points.iter().map(|((x,_),(_,_))| *x).min().unwrap();
     let max_x = points.iter().map(|((x,_),(_,_))| *x).max().unwrap();
     let min_y = points.iter().map(|((_,y),(_,_))| *y).min().unwrap();
@@ -50,7 +52,7 @@ pub fn _display(points: &Vec<((isize,isize),(isize,isize))>) -> String {
     string
 }
 
-pub fn process(points: &mut Vec<((isize,isize),(isize,isize))>) {
+pub fn process(points: &mut [Pv]) {
     for ((px,py),(vx,vy)) in points {
         *px += *vx;
         *py += *vy;
@@ -59,7 +61,6 @@ pub fn process(points: &mut Vec<((isize,isize),(isize,isize))>) {
 
 pub mod part1 {
     use crate::{_display, get_size, parse, process};
-    use utility::_pause;
 
     pub fn solve(file: String) -> usize {
         let mut points = parse(file);

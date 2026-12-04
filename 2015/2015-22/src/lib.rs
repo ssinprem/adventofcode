@@ -110,10 +110,7 @@ pub fn at_start(wizard : &mut Wizard, boss: &mut Boss) {
         .collect::<Vec<(Skill, i64)>>();
 
     for (debuf, left) in boss.debuff.iter_mut() {
-        match debuf {
-            Skill::Poison => boss.hitpoint -= 3,
-            _ => {}
-        };
+        if debuf == &Skill::Poison { boss.hitpoint -= 3 }
         *left -= 1;
     }
     boss.debuff = boss.debuff.clone().into_iter()
@@ -175,7 +172,7 @@ pub mod part1 {
     pub fn solve(file: String, hitpoint: i64, mana: i64) -> Option<i64> {
         let boss = parse(file);
         let boss = Boss {
-            hitpoint: boss.0 as i64,
+            hitpoint: boss.0,
             damage: boss.1,
             debuff: vec![]
         };
@@ -250,7 +247,7 @@ pub mod part2 {
     pub fn solve(file: String, hitpoint: i64, mana: i64) -> Option<i64> {
         let boss = parse(file);
         let boss = Boss {
-            hitpoint: boss.0 as i64,
+            hitpoint: boss.0,
             damage: boss.1,
             debuff: vec![]
         };

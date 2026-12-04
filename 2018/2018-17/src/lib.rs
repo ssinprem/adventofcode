@@ -153,7 +153,7 @@ pub fn process(clays: &HashSet<(usize, usize)>) -> HashMap<(usize, usize), Cell>
 }
 
 pub mod part1 {
-    use crate::{_display, parse, process};
+    use crate::{parse, process};
 
     pub fn solve(file: String) -> usize {
         let clays = parse(file);

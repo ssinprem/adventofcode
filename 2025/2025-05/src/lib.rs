@@ -35,7 +35,7 @@ pub mod part2 {
                     (nstart, nend)
                 })
                 .collect::<Vec<(u64, u64)>>();
-            sort_line.sort_by(|(astart, _), (bstart, _)| astart.cmp(bstart));
+            sort_line.sort_by_key(|(start, _)| *start);
 
             let mut cnt = 0;
             let (mut cur_start, mut cur_end) = sort_line.first().copied().unwrap();

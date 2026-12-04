@@ -53,7 +53,7 @@ pub fn dijkstra(
     max_step: usize
 ) -> (u64, Vec<(isize,isize)>) {
 
-    let mut pq: BinaryHeap<(Reverse<u64>, (isize, isize), (isize,isize), usize, Vec<(isize,isize)>)>  = BinaryHeap::new();
+    let mut pq  = BinaryHeap::new();
     let mut visited = HashSet::new();
 
     pq.push((Reverse(0), start_pos, (0,0), 0, vec![start_pos]));
