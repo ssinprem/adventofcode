@@ -10,5 +10,5 @@ test_case_n!(example,
 3-1
 8-3",
     part1: (part1::solve, 6),
-    part2: (part2::solve, 0)
+    part2: (part2::solve, Some((12, 22)), 7, &[(11,20),(10,22),(12,20)])
 );
