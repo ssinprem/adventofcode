@@ -108,7 +108,29 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    pub fn solve(_file: String) -> u64 {
-        0
+    use std::collections::HashSet;
+
+    use crate::{parse, press};
+
+    pub fn solve(file: String) -> usize {
+        let buttons = parse(file);
+
+        let mut results = HashSet::new();
+        let mut stack = vec![0];
+
+        while let Some(value) = stack.pop() {
+            // if exceed 4 digit, ignore it
+            if value > 9999 {
+                continue;
+            }
+            if !results.insert(value) {
+                continue;
+            }
+            for button in &buttons {
+                stack.push(press(value, button));
+            }
+        }
+
+        results.iter().sum()
     }
 }
