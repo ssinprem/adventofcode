@@ -6,5 +6,5 @@ test_case_n!(example,
 Password start: 60
 Password length: 8",
     part1: (part1::solve, "dceacbed".to_string()),
-    part2: (part2::solve, 0)
+    part2: (part2::solve, "edebcaac".to_string())
 );

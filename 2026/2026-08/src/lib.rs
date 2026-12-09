@@ -49,7 +49,24 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    pub fn solve(_file: String) -> u64 {
-        0
+    use crate::parse;
+
+    pub fn solve(file: String) -> String {
+        fn char_at(seed: &[char], mut p: usize) -> char {
+            let l = seed.len();
+            while p >= l {
+                let q = p - l;
+                let m = ((8 * q + 1).isqrt() - 1) / 2;
+                let j = q - m * (m + 1) / 2;
+                p = 2 * m - j;
+            }
+            seed[p]
+        }
+
+        let (seed, pos, length) = parse(file);
+        let seed = seed.chars().collect::<Vec<char>>();
+        let pos = 100_000_000_000_000 + pos - 1;
+
+        (pos..(pos + length)).map(|n| char_at(&seed, n)).collect()
     }
 }
