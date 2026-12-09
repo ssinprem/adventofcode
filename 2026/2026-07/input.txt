@@ -18,7 +18,6 @@ VJRH is +61,-67 from GP
 KHQFC is +127,-274 from MRCP
 WJ is +5,+141 from JCS
 JHFFV is between QRRV and VCFJ
-GN is between GRM and CGCSW
 G is -93,-321 from KMKTS
 RHW is between N and QSFCC
 CDV is +203,+121 from DC
@@ -124,7 +123,6 @@ V is between T and VMGCV
 VWHQS is -89,-117 from FJRTB
 BTB is -117,+398 from GBG
 NCK is +125,+68 from QNFKMK
-RBRW is -62,-298 from DFKC
 VB is -120,+225 from HWGVS
 NSG is between VST and JJ
 MRWN is at 19390,17387
@@ -138,7 +136,6 @@ FWM is +1,-151 from PCG
 KVGNN is +18,+313 from JPF
 TWS is between GKHVWD and MTP
 MP is at 19262,14671
-WTWBVM is between RBRC and HVD
 MCD is between CJCNK and VHBNHK
 RT is -198,+122 from DDKK
 CSNSD is between CNFK and KDDBTT
@@ -295,7 +292,6 @@ HC is -81,-113 from RWSPR
 TCM is between MJJ and VVKJW
 CFVWP is -83,+313 from MMVDQ
 BNSGMS is -29,+55 from WQ
-RBRC is +235,-153 from VGFVJ
 CBNB is between VJDFB and RNVVF
 KWQD is -83,-141 from QJSJ
 NCC is between CCGC and RHH
@@ -431,7 +427,6 @@ HR is between JHWBD and RMRGMT
 TCM is -201,+45 from BP
 FWM is +1,-151 from KWC
 WB is between TFBVFW and QBFJF
-HRH is +235,-153 from VGFVJ
 KKJKC is at 19530,17344
 CBQSSG is between HMVVKS and TTPMB
 BJ is between HWMT and BFVMP
@@ -480,7 +475,6 @@ MCJ is at 19515,16417
 BWP is between FM and HWMT
 TVDQC is at 19573,17304
 FJWDJB is at 19986,15498
-HGRS is +149,+70 from HRH
 DB is -154,+65 from CPP
 FPKMTV is at 20090,16647
 HQ is between DB and VVMRP
@@ -510,7 +504,6 @@ VWHQS is between TMRNBW and WGQVJN
 VCFJ is at 19797,17147
 BH is -208,+168 from R
 NBS is between DCB and RHW
-GN is between RBRW and GRM
 VQCPR is between RBBCW and JSNWBW
 PHC is between CRJTNQ and NJNWK
 FT is between PDM and SSRGF
@@ -629,7 +622,6 @@ MKBV is -258,+62 from CJCQ
 KSW is between GC and WSGMR
 WTMF is between FPPN and KVH
 GBCTPC is +18,+99 from MJKP
-DNGBR is -15,-126 from QP
 JQFDHK is +109,-78 from RDFFFJ
 BMQTQN is between GKG and FS
 FBPFNQ is +21,+129 from HHSNQ
@@ -652,7 +644,6 @@ FG is +145,+144 from HCJ
 FGDHHC is -327,+143 from Q
 PRQKJH is -111,+257 from RCG
 HJQKBV is -189,-451 from BNGWH
-CGCSW is -185,+321 from RBRC
 JWKMD is -55,-156 from DCWGGB
 DJ is +151,-32 from NB
 HNMN is between VSRJ and QMNBRH
@@ -774,9 +765,7 @@ BHRFB is at 19922,16264
 BRHJTQ is between JVKTP and MTK
 CTCDN is between RFT and JV
 WNSQV is -148,-78 from RWR
-X is -62,-298 from DFKC
 TQBQ is -224,+181 from SSRGF
-DNGBR is +218,-209 from HRH
 RFHQWH is between QNMCK and HCNH
 RGKQ is -89,-117 from FJRTB
 TNJN is between DG and GP
@@ -788,3 +777,14 @@ QMSKHR is +296,-253 from VBVJ
 DNSHJV is between QCC and TSNDG
 FNNHCR is between FMVSVK and NH
 KTPBK is at 18552,15829
+X is -62,-298 from DFKC
+RBRW is -62,-298 from DFKC
+GN is between RBRW and GRM
+GN is between GRM and CGCSW
+CGCSW is -185,+321 from RBRC
+RBRC is +235,-153 from VGFVJ
+HRH is +235,-153 from VGFVJ
+WTWBVM is between RBRC and HVD
+HGRS is +149,+70 from HRH
+DNGBR is +218,-209 from HRH
+DNGBR is -15,-126 from QP

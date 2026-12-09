@@ -10,6 +10,6 @@ G is +0,-0 from H
 SHOVEL is between F and C
 F is at 9960,13817
 D is between E and B",
-    part1: (part1::solve, (10185,13797)),
-    part2: (part2::solve, 0)
+    part1: (part1::solve, (10185,13797), &"SHOVEL".to_string()),
+    part2: (part2::solve, (10185,13797), &"SHOVEL".to_string())
 );
