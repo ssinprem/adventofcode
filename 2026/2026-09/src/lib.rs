@@ -1,4 +1,4 @@
-use std::{cmp::Reverse, collections::HashSet};
+use std::collections::HashSet;
 
 use grid::Grid;
 
@@ -59,8 +59,8 @@ pub fn _display(grid: &Grid<Cell>) {
     let rows = grid.rows();
     let cols = grid.cols();
     println!("{}", "=".repeat(cols));
-    for row in 0..rows.min(20) {
-        for col in 0..cols.min(20) {
+    for row in 0..rows {
+        for col in 0..cols {
             print!(
                 "{}",
                 match grid.get(row, col) {
@@ -210,91 +210,200 @@ pub fn loop_fix_board(grid: &mut Grid<Cell>) {
     }
 }
 
-pub fn fix_all_board(grid: &mut Grid<Cell>) {
+const DIRS: [Axis; 4] = [Axis::N, Axis::E, Axis::W, Axis::S];
+
+fn step(r: usize, c: usize, d: Axis) -> Option<(usize, usize)> {
+    match d {
+        Axis::N => r.checked_sub(1).map(|r| (r, c)),
+        Axis::W => c.checked_sub(1).map(|c| (r, c)),
+        Axis::E => Some((r, c + 1)),
+        Axis::S => Some((r + 1, c)),
+    }
+}
+
+/// Can the neighbour in direction `d` of (r,c) be connected to (r,c)?
+fn can_link(grid: &Grid<Cell>, r: usize, c: usize, d: Axis) -> bool {
+    let Some((nr, nc)) = step(r, c, d) else {
+        return false;
+    };
+    match grid.get(nr, nc) {
+        Some(Cell::Trace(a, b)) => *a == opposite(&d) || *b == opposite(&d),
+        Some(Cell::Damaged(f)) => f[DIRS.iter().position(|x| *x == opposite(&d)).unwrap()],
+        _ => false,
+    }
+}
+
+fn is_touching(grid: &Grid<Cell>, r: usize, c: usize, d: Axis) -> bool {
+    let Some((nr, nc)) = step(r, c, d) else {
+        return false;
+    };
+    matches!(grid.get(nr, nc),
+        Some(Cell::Trace(a, b)) if *a == opposite(&d) || *b == opposite(&d))
+}
+
+/// Err(()) on a dead end, Ok(changed) otherwise.
+fn fix_cell(grid: &mut Grid<Cell>, r: usize, c: usize) -> Result<bool, ()> {
+    let Some(&Cell::Damaged(old)) = grid.get(r, c) else {
+        return Ok(false);
+    };
+
+    let mut flags = [false; 4];
+    let mut touch = vec![];
+    for (i, d) in DIRS.iter().enumerate() {
+        flags[i] = old[i] && can_link(grid, r, c, *d);
+        if is_touching(grid, r, c, *d) {
+            touch.push(*d);
+        }
+    }
+    let avail: Vec<Axis> = (0..4).filter(|&i| flags[i]).map(|i| DIRS[i]).collect();
+
+    let new = if avail.len() < 2 || touch.len() > 2 {
+        return Err(());
+    } else if avail.len() == 2 {
+        Cell::Trace(avail[0], avail[1])
+    } else if touch.len() == 2 {
+        Cell::Trace(touch[0], touch[1])
+    } else {
+        Cell::Damaged(flags)
+    };
+    let changed = new != Cell::Damaged(old);
+    *grid.get_mut(r, c).unwrap() = new;
+    Ok(changed)
+}
+
+/// Worklist propagation; seeds are the cells that just changed.
+pub fn propagate(grid: &mut Grid<Cell>, seeds: Vec<(usize, usize)>) -> bool {
+    let mut q = seeds;
+    while let Some((r, c)) = q.pop() {
+        for d in DIRS {
+            let Some((nr, nc)) = step(r, c, d) else {
+                continue;
+            };
+            match fix_cell(grid, nr, nc) {
+                Err(()) => return false,
+                Ok(true) => q.push((nr, nc)),
+                Ok(false) => {}
+            }
+        }
+    }
+    true
+}
+
+/// Cheap whole-grid sanity check used to prune the search:
+/// - every Trace end must meet a Trace pointing back, or a Damaged cell that allows it
+/// - a closed cycle is only OK if it's the one and only loop and nothing is left damaged
+fn viable(grid: &Grid<Cell>) -> bool {
     let rows = grid.rows();
     let cols = grid.cols();
-
-    let mut stack = Vec::new();
-    let mut history = HashSet::new();
-    let remain_cell =
-        |gs: &Grid<Cell>| gs.iter().filter(|g| matches!(g, &Cell::Damaged(_))).count();
-
-    stack.push((remain_cell(&grid), grid.clone()));
-
-    while let Some((_, curr_grid)) = stack.pop() {
-        if !history.insert(curr_grid.clone()) {
-            continue;
+    let idx = |r: usize, c: usize| r * cols + c;
+    let mut parent: Vec<usize> = (0..rows * cols).collect();
+    fn find(p: &mut Vec<usize>, mut x: usize) -> usize {
+        while p[x] != x {
+            p[x] = p[p[x]];
+            x = p[x];
         }
-
-        // println!("remain {remain}");
-        match find_loop(&curr_grid) {
-            Ok(loops) => {
-                if loops.len() != 1 {
-                    println!(" loop with {}", loops.len());
-                    continue;
+        x
+    }
+    let mut cycle = false;
+    let mut damaged = false;
+    for r in 0..rows {
+        for c in 0..cols {
+            match grid.get(r, c) {
+                Some(Cell::Damaged(_)) => damaged = true,
+                Some(Cell::Trace(a, b)) => {
+                    for d in [*a, *b] {
+                        let Some((nr, nc)) = step(r, c, d) else {
+                            return false;
+                        };
+                        match grid.get(nr, nc) {
+                            Some(Cell::Trace(x, y)) => {
+                                if *x != opposite(&d) && *y != opposite(&d) {
+                                    return false;
+                                }
+                                if d == Axis::E || d == Axis::S {
+                                    let (ra, rb) = (find(&mut parent, idx(r, c)), find(&mut parent, idx(nr, nc)));
+                                    if ra == rb {
+                                        cycle = true;
+                                    } else {
+                                        parent[ra] = rb;
+                                    }
+                                }
+                            }
+                            Some(Cell::Damaged(f)) => {
+                                if !f[DIRS.iter().position(|x| *x == opposite(&d)).unwrap()] {
+                                    return false;
+                                }
+                            }
+                            _ => return false,
+                        }
+                    }
                 }
-                if loops.first().unwrap().len() != curr_grid
-                    .iter()
-                    .filter(|t| matches!(t, Cell::Trace(_, _)))
-                    .count()
-                {
-                    println!(" 1 loop with {} cell", loops[0].len());
-                    continue;
-                } else {
-                    *grid = curr_grid;
-                    return;
-                }
-            },
-            Err(e) if e == "path in progress" => {},
-            _ => { continue; }
-        };
-        if let Some(first) = (0..rows).find_map(|row| {
-            (0..cols).find_map(|col| {
-                if matches!(curr_grid.get(row, col), Some(&Cell::Damaged(_))) {
-                    return Some((row as isize, col as isize));
-                } else {
-                    None
-                }
-            })
-        }) {
-            let first_damage_cell = curr_grid.get(first.0, first.1).unwrap();
-            for (matches, trace) in [
-                (
-                    matches!(first_damage_cell, Cell::Damaged([true, true, _, _])),
-                    Cell::Trace(Axis::N, Axis::E),
-                ),
-                (
-                    matches!(first_damage_cell, Cell::Damaged([true, _, true, _])),
-                    Cell::Trace(Axis::N, Axis::W),
-                ),
-                (
-                    matches!(first_damage_cell, Cell::Damaged([true, _, _, true])),
-                    Cell::Trace(Axis::N, Axis::S),
-                ),
-                (
-                    matches!(first_damage_cell, Cell::Damaged([_, true, true, _])),
-                    Cell::Trace(Axis::E, Axis::W),
-                ),
-                (
-                    matches!(first_damage_cell, Cell::Damaged([_, true, _, true])),
-                    Cell::Trace(Axis::E, Axis::S),
-                ),
-                (
-                    matches!(first_damage_cell, Cell::Damaged([_, _, true, true])),
-                    Cell::Trace(Axis::W, Axis::S),
-                ),
-            ] {
-                if matches {
-                    let mut new_grid = curr_grid.clone();
-                    let cell = new_grid.get_mut(first.0, first.1).unwrap();
-                    *cell = trace;
-                    loop_fix_board(&mut new_grid);
-                    stack.push((remain_cell(&new_grid), new_grid));
+                _ => {}
+            }
+        }
+    }
+    if !cycle {
+        return true;
+    }
+    if damaged {
+        return false;
+    }
+    let mut root = None;
+    for r in 0..rows {
+        for c in 0..cols {
+            if matches!(grid.get(r, c), Some(Cell::Trace(..))) {
+                let f = find(&mut parent, idx(r, c));
+                if *root.get_or_insert(f) != f {
+                    return false;
                 }
             }
+        }
+    }
+    true
+}
 
-            println!(" ==> {} / {}", stack.len(), history.len());
-            stack.sort_by_key(|(r, _)| Reverse(*r));
+/// Pick the Damaged cell to branch on: prefer ones touching a Trace, fewest options first.
+fn pick_cell(grid: &Grid<Cell>) -> Option<(usize, usize)> {
+    let mut best: Option<((usize, usize), (bool, usize))> = None;
+    for r in 0..grid.rows() {
+        for c in 0..grid.cols() {
+            if let Some(Cell::Damaged(f)) = grid.get(r, c) {
+                let touching = DIRS.iter().any(|d| is_touching(grid, r, c, *d));
+                let key = (!touching, f.iter().filter(|x| **x).count());
+                if best.as_ref().is_none_or(|(_, k)| key < *k) {
+                    best = Some(((r, c), key));
+                }
+            }
+        }
+    }
+    best.map(|(p, _)| p)
+}
+
+pub fn fix_all_board(grid: &mut Grid<Cell>) {
+    let mut stack = vec![grid.clone()];
+
+    while let Some(curr) = stack.pop() {
+        let Some((r, c)) = pick_cell(&curr) else {
+            if is_single_loop(&curr) {
+                *grid = curr;
+                return;
+            }
+            continue;
+        };
+
+        let Some(&Cell::Damaged(ok)) = curr.get(r, c) else {
+            unreachable!()
+        };
+        for i in 0..4 {
+            for j in (i + 1)..4 {
+                if ok[i] && ok[j] {
+                    let mut g = curr.clone();
+                    *g.get_mut(r, c).unwrap() = Cell::Trace(DIRS[i], DIRS[j]);
+                    if propagate(&mut g, vec![(r, c)]) && viable(&g) {
+                        stack.push(g);
+                    }
+                }
+            }
         }
     }
 }
@@ -361,8 +470,10 @@ pub fn find_loop(grid: &Grid<Cell>) -> Result<Vec<Vec<(isize,isize)>>, String> {
                         }
                     } else if next_cell == &Cell::Obstruct {
                         return Err("next is block".to_string());
-                    } else {
+                    } else if paths.is_empty() {
                         return Err("path in progress".to_string());
+                    } else {
+                        return Err("more than 1 loop".to_string());
                     }
                 }
     
