@@ -15,5 +15,5 @@ acc = acc + -1 if acc < 2384
 acc = 4769 - acc if acc < 2385
 acc = acc + -359",
     part1: (part1::solve, 3545, 2026),
-    part2: (part2::solve, 0)
+    part2: (part2::solve, 40, 2026)
 );

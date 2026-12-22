@@ -78,7 +78,11 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    pub fn solve(_file: String) -> u64 {
-        0
+    use crate::part1;
+
+    pub fn solve(file: String, target: i64) -> usize {
+        (0..1_000)
+            .filter(|start| part1::solve(file.to_string(), *start) == target)
+            .count()
     }
 }
