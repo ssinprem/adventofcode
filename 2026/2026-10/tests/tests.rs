@@ -28,5 +28,5 @@ test_case_n!(example,
 #.#....S#.....#S#...#..S#
 #########################",
     part1: (part1::solve, 48384),
-    part2: (part2::solve, 0)
+    part2: (part2::solve, 11424)
 );
