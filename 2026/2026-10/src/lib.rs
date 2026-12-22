@@ -97,46 +97,70 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    use std::{cmp::Reverse, collections::{BinaryHeap, HashSet}};
+    use std::{cmp::Reverse, collections::{BinaryHeap, HashMap, HashSet, VecDeque}};
 
     use grid::Grid;
     use crate::{_display, parse};
 
-    pub fn find_few_step(grid: &Grid<bool>, robots: &[(usize,usize)], shelters: &[(usize,usize)]) -> usize {
-        let mut stack = BinaryHeap::new();
-        let mut seen = HashSet::new();
-        let robots = robots.into_iter().copied().collect::<Vec<_>>();
-        let shelters = shelters.into_iter().copied().collect::<Vec<_>>();
-        stack.push((Reverse(0), 0,  robots.clone()));
-        seen.insert(robots.clone());
-        while let Some((Reverse(step),_,   curr_robots)) = stack.pop() {
-            if curr_robots.clone() == shelters {
+    // BFS distance from `src` to every cell (u16::MAX = unreachable)
+    fn dist_map(grid: &Grid<bool>, src: (usize, usize)) -> Grid<u16> {
+        let mut dist = Grid::init(grid.rows(), grid.cols(), u16::MAX);
+        let mut queue = VecDeque::new();
+        dist[src] = 0;
+        queue.push_back(src);
+        while let Some((y, x)) = queue.pop_front() {
+            for (dy, dx) in [(-1, 0), (1, 0), (0, 1), (0, -1)] {
+                if let Some(ny) = y.checked_add_signed(dy)
+                    && let Some(nx) = x.checked_add_signed(dx)
+                    && let Some(&open) = grid.get(ny, nx)
+                    && open
+                    && dist[(ny, nx)] == u16::MAX
+                {
+                    dist[(ny, nx)] = dist[(y, x)] + 1;
+                    queue.push_back((ny, nx));
+                }
+            }
+        }
+        dist
+    }
+
+    pub fn find_few_step(grid: &Grid<bool>, robots: &[(usize, usize)], shelters: &[(usize, usize)]) -> usize {
+        let dists: Vec<Grid<u16>> = shelters.iter().map(|&s| dist_map(grid, s)).collect();
+        // admissible heuristic: the farthest robot needs at least this many moves
+        let h = |st: &[(usize, usize)]| -> usize {
+            st.iter().zip(&dists).map(|(&p, d)| d[p] as usize).max().unwrap()
+        };
+
+        let start = robots.to_vec();
+        let goal = shelters.to_vec();
+        let mut best: HashMap<Vec<(usize, usize)>, usize> = HashMap::new();
+        let mut heap = BinaryHeap::new();
+        best.insert(start.clone(), 0);
+        heap.push(Reverse((h(&start), 0usize, start)));
+
+        while let Some(Reverse((_, step, cur))) = heap.pop() {
+            if cur == goal {
                 return step;
             }
-            for (dy,dx) in [(-1,0),(1,0),(0,1),(0,-1)] {
-                let next_robots: Vec<(usize, usize)> = curr_robots.iter().map(|(y,x)| {
+            if best[&cur] < step {
+                continue;
+            }
+            for (dy, dx) in [(-1, 0), (1, 0), (0, 1), (0, -1)] {
+                let next: Vec<(usize, usize)> = cur.iter().map(|&(y, x)| {
                     if let Some(ny) = y.checked_add_signed(dy)
-                    && let Some(nx) = x.checked_add_signed(dx)
-                    && let Some(next_cell) = grid.get(ny, nx)
-                    && *next_cell
+                        && let Some(nx) = x.checked_add_signed(dx)
+                        && let Some(&open) = grid.get(ny, nx)
+                        && open
                     {
-                        (ny,nx)
+                        (ny, nx)
                     } else {
-                        (*y,*x)
+                        (y, x)
                     }
                 }).collect();
-
-                if seen.insert(next_robots.clone()) {
-                    // println!("{step}");
-                    // _display(grid, &curr_robots, &shelters);
-                    // utility::_pause();
-                    stack.push((
-                        Reverse(step+1),
-                        next_robots.iter().zip(robots.clone()).map(|(curr, origin)| {
-                            origin.0.abs_diff(curr.0) + origin.1.abs_diff(curr.1)
-                        }).sum(),
-                        next_robots
-                    ));
+                let next_step = step + 1;
+                if best.get(&next).is_none_or(|&b| next_step < b) {
+                    best.insert(next.clone(), next_step);
+                    heap.push(Reverse((next_step + h(&next), next_step, next)));
                 }
             }
         }
@@ -147,6 +171,6 @@ pub mod part2 {
         let regions = parse(file);
         regions.iter().map(|(grid, robots, shelters)| {
             find_few_step(grid, robots, shelters)
-        }).inspect(|n| println!("={n}")).product::<usize>()
+        }).product::<usize>()
     }
 }
