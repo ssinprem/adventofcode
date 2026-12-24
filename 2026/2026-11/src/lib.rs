@@ -1,9 +1,10 @@
+#[derive(Clone, Copy)]
 pub enum Op {
     APlusB(i64),
-    AMinusB(i64),
     BMinusA(i64),
 }
 
+#[derive(Clone, Copy)]
 pub enum Cond {
     None,
     Less(i64),
@@ -34,7 +35,6 @@ pub fn parse(file: String) -> Vec<(Op, Cond)> {
             let array = op_str.split_whitespace().collect::<Vec<&str>>();
             let op = match (array[0], array[1], array[2]) {
                 ("acc", "+", b) => Op::APlusB(b.parse::<i64>().unwrap()),
-                ("acc", "-", b) => Op::AMinusB(b.parse::<i64>().unwrap()),
                 (b, "-", "acc") => Op::BMinusA(b.parse::<i64>().unwrap()),
                 _ => unimplemented!(),
             };
@@ -64,8 +64,6 @@ pub mod part1 {
 
             if let Op::APlusB(b) = op {
                 value += b;
-            } else if let Op::AMinusB(b) = op {
-                value -= b;
             } else if let Op::BMinusA(b) = op {
                 value = b - value;
             } else {
@@ -78,11 +76,55 @@ pub mod part1 {
 }
 
 pub mod part2 {
-    use crate::part1;
+    use std::collections::{HashSet, VecDeque};
+
+use crate::{Cond, Op, parse, part1};
 
     pub fn solve(file: String, target: i64) -> usize {
-        (0..1_000)
-            .filter(|start| part1::solve(file.to_string(), *start) == target)
-            .count()
+        let ops = parse(file.to_string());
+
+        let mut stack = VecDeque::new();
+        let mut history = HashSet::new();
+        let mut result = HashSet::new();
+        stack.push_back((target, ops.len()-1));
+        while let Some((value, step)) = stack.pop_back() {
+            let (op, cond) = ops[step];
+            let new_value = match op {
+                Op::APlusB(b) => {
+                    value - b
+                },
+                Op::BMinusA(b) => {
+                    b - value
+                }
+            };
+            if step > 0 {
+                if history.insert((new_value, step-1)) {
+                    stack.push_back((new_value, step-1));
+                }
+                if let Cond::More(n) = cond
+                && value <= n
+                && history.insert((value, step-1))
+                {
+                    stack.push_back((value, step-1));
+                }
+                else if let Cond::Less(n) = cond
+                && value >= n
+                && history.insert((value, step-1))
+                {
+                    stack.push_back((value, step-1));
+                }
+            } else if new_value > 0 {
+                println!("{} {}", stack.len(), result.len());
+                if part1::solve(file.to_string(), new_value) == target {
+                    result.insert(new_value);
+                }
+                if ! matches!(cond, Cond::None)
+                && part1::solve(file.to_string(), value) == target
+                {
+                    result.insert(value);
+                }
+            }
+        }
+        result.len()
     }
 }
